@@ -1,0 +1,6360 @@
+{
+  "id": "c8e97654-972c-48d7-8ef3-f71f20d49334",
+  "revision": 0,
+  "last_node_id": 834,
+  "last_link_id": 10119,
+  "nodes": [
+    {
+      "id": 140,
+      "type": "DaSiWa_MetadataImageSaver",
+      "pos": [
+        1791.097065969342,
+        593.9029340306574
+      ],
+      "size": [
+        375,
+        475
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 10025
+        },
+        {
+          "localized_name": "metadata_config",
+          "name": "metadata_config",
+          "shape": 7,
+          "type": "METADATA_CONFIG",
+          "link": null
+        },
+        {
+          "localized_name": "extra_metadata",
+          "name": "extra_metadata",
+          "shape": 7,
+          "type": "EXTRA_METADATA",
+          "link": null
+        },
+        {
+          "localized_name": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "file_format",
+          "name": "file_format",
+          "type": "COMBO",
+          "widget": {
+            "name": "file_format"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "compression",
+          "name": "compression",
+          "type": "INT",
+          "widget": {
+            "name": "compression"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "save_output",
+          "name": "save_output",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "save_output"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "filename",
+          "name": "filename",
+          "type": "STRING",
+          "links": []
+        },
+        {
+          "localized_name": "metadata",
+          "name": "metadata",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "title": "4 · Final Image",
+      "properties": {
+        "Node name for S&R": "DaSiWa_MetadataImageSaver"
+      },
+      "widgets_values": [
+        "image/%date:yyyy-MM-dd%/%date:hhmmss%",
+        "png",
+        15,
+        true
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "image/%date:yyyy-MM-dd%/%date:hhmmss%",
+        "file_format": "png",
+        "compression": 15,
+        "save_output": true
+      },
+      "color": "#233",
+      "bgcolor": "#355"
+    },
+    {
+      "id": 86,
+      "type": "CLIPTextEncode",
+      "pos": [
+        441.7800794247075,
+        74.31952345175482
+      ],
+      "size": [
+        413.21992057529246,
+        259.3968015455625
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 10028
+        },
+        {
+          "localized_name": "text",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "CONDITIONING",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            10036
+          ]
+        }
+      ],
+      "title": "Positive Prompt",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "text": ""
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 87,
+      "type": "CLIPTextEncode",
+      "pos": [
+        445.00000000000006,
+        376.22947300633285
+      ],
+      "size": [
+        410,
+        235
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 10029
+        },
+        {
+          "localized_name": "text",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "CONDITIONING",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            10037
+          ]
+        }
+      ],
+      "title": "Negative Prompt",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "text": ""
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 156,
+      "type": "DaSiWa_LTX2LoraLoader",
+      "pos": [
+        37.513148009015744,
+        199.31952345175495
+      ],
+      "size": [
+        348.5601588494151,
+        287
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 10031
+        },
+        {
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 10032
+        },
+        {
+          "localized_name": "stack_data",
+          "name": "stack_data",
+          "type": "STRING",
+          "widget": {
+            "name": "stack_data"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "model_type",
+          "name": "model_type",
+          "type": "COMBO",
+          "widget": {
+            "name": "model_type"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "use_cache",
+          "name": "use_cache",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "use_cache"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "MODEL",
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            10034
+          ]
+        },
+        {
+          "localized_name": "CLIP",
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            10028,
+            10029,
+            10035
+          ]
+        }
+      ],
+      "properties": {
+        "stack_data": "[{\"on\":true,\"lora\":\"None\",\"str\":1,\"vs\":1,\"as\":1},{\"on\":true,\"lora\":\"None\",\"str\":1,\"vs\":1,\"as\":1},{\"on\":true,\"lora\":\"None\",\"str\":1,\"vs\":1,\"as\":1},{\"on\":true,\"lora\":\"None\",\"str\":1,\"vs\":1,\"as\":1},{\"on\":true,\"lora\":\"None\",\"str\":1,\"vs\":1,\"as\":1},{\"on\":true,\"lora\":\"None\",\"str\":1,\"vs\":1,\"as\":1}]",
+        "theme": "a",
+        "use_cache": false,
+        "model_type": "Basic"
+      },
+      "widgets_values": [
+        "[{\"on\":true,\"lora\":\"None\",\"str\":1,\"vs\":1,\"as\":1},{\"on\":true,\"lora\":\"None\",\"str\":1,\"vs\":1,\"as\":1},{\"on\":true,\"lora\":\"None\",\"str\":1,\"vs\":1,\"as\":1},{\"on\":true,\"lora\":\"None\",\"str\":1,\"vs\":1,\"as\":1},{\"on\":true,\"lora\":\"None\",\"str\":1,\"vs\":1,\"as\":1},{\"on\":true,\"lora\":\"None\",\"str\":1,\"vs\":1,\"as\":1}]",
+        "Basic",
+        false
+      ],
+      "widgets_values_named": {
+        "stack_data": "[{\"on\":true,\"lora\":\"None\",\"str\":1,\"vs\":1,\"as\":1},{\"on\":true,\"lora\":\"None\",\"str\":1,\"vs\":1,\"as\":1},{\"on\":true,\"lora\":\"None\",\"str\":1,\"vs\":1,\"as\":1},{\"on\":true,\"lora\":\"None\",\"str\":1,\"vs\":1,\"as\":1},{\"on\":true,\"lora\":\"None\",\"str\":1,\"vs\":1,\"as\":1},{\"on\":true,\"lora\":\"None\",\"str\":1,\"vs\":1,\"as\":1}]",
+        "model_type": "Basic",
+        "use_cache": false
+      }
+    },
+    {
+      "id": 170,
+      "type": "6b2cfdf2-06c8-474e-a937-2e7497fc4420",
+      "pos": [
+        904.1455989540138,
+        84.27200522993144
+      ],
+      "size": [
+        425,
+        840.0000000000002
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "Model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 10034
+        },
+        {
+          "label": "CLIP",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 10035
+        },
+        {
+          "label": "VAE",
+          "name": "vae",
+          "type": "VAE",
+          "link": 10033
+        },
+        {
+          "label": "Positive",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 10036
+        },
+        {
+          "label": "Negative",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 10037
+        },
+        {
+          "label": "Seed",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": 10038
+        },
+        {
+          "label": "Mode",
+          "name": "mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "mode"
+          },
+          "link": null
+        },
+        {
+          "label": "⚙️ Scheduler",
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "label": "⚙️ Sampler",
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        },
+        {
+          "label": "Inpaint Scheduler",
+          "name": "inpaint_scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "inpaint_scheduler"
+          },
+          "link": null
+        },
+        {
+          "label": "Inpaint Sampler",
+          "name": "inpaint_sampler",
+          "type": "COMBO",
+          "widget": {
+            "name": "inpaint_sampler"
+          },
+          "link": null
+        },
+        {
+          "label": "⚙️ CFG",
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": null
+        },
+        {
+          "label": "📊 Steps",
+          "name": "steps_total",
+          "type": "INT",
+          "widget": {
+            "name": "steps_total"
+          },
+          "link": null
+        },
+        {
+          "label": "📐 Resolution Preset",
+          "name": "resolution_preset",
+          "type": "COMBO",
+          "widget": {
+            "name": "resolution_preset"
+          },
+          "link": null
+        },
+        {
+          "label": "🔳 Aspect Ratio",
+          "name": "aspect_preset_when_not_image",
+          "type": "COMBO",
+          "widget": {
+            "name": "aspect_preset_when_not_image"
+          },
+          "link": null
+        },
+        {
+          "label": "🔃 Swap Aspect",
+          "name": "swap_aspect_when_not_image",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "swap_aspect_when_not_image"
+          },
+          "link": null
+        },
+        {
+          "label": "⏩ 2ND PASS (HiRes)",
+          "name": "value",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        },
+        {
+          "label": "🔥 HiRes Denoise",
+          "name": "hires_denoise",
+          "type": "FLOAT",
+          "widget": {
+            "name": "hires_denoise"
+          },
+          "link": null
+        },
+        {
+          "label": "⏩ 3RD PASS (FaceDet)",
+          "name": "value_1",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "value_1"
+          },
+          "link": null
+        },
+        {
+          "label": "🔥 FaceDetailer Denoise",
+          "name": "face_denoise",
+          "type": "FLOAT",
+          "widget": {
+            "name": "face_denoise"
+          },
+          "link": null
+        },
+        {
+          "label": "Use Face Prompt",
+          "name": "use_face_prompt",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "use_face_prompt"
+          },
+          "link": null
+        },
+        {
+          "label": "🔥 Region Denoise",
+          "name": "region_denoise",
+          "type": "FLOAT",
+          "widget": {
+            "name": "region_denoise"
+          },
+          "link": null
+        },
+        {
+          "label": "🆙 Upscale",
+          "name": "value_2",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "value_2"
+          },
+          "link": null
+        },
+        {
+          "label": "Upscale Model",
+          "name": "model_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "model_name"
+          },
+          "link": null
+        },
+        {
+          "label": "🦴 OpenPose Model",
+          "name": "control_net_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "control_net_name"
+          },
+          "link": null
+        },
+        {
+          "label": "🔥 Pose Strength",
+          "name": "pose_strength",
+          "type": "FLOAT",
+          "widget": {
+            "name": "pose_strength"
+          },
+          "link": null
+        },
+        {
+          "label": "Reference Photo",
+          "name": "pose_image",
+          "type": "IMAGE",
+          "link": 10059
+        },
+        {
+          "label": "Face Prompt",
+          "name": "face_prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "face_prompt"
+          },
+          "link": 10070
+        },
+        {
+          "label": "Inpaint Image",
+          "name": "region_image",
+          "type": "IMAGE",
+          "link": 10076
+        },
+        {
+          "label": "Inpaint Mask",
+          "name": "region_mask",
+          "type": "MASK",
+          "link": 10077
+        },
+        {
+          "label": "Region Positive",
+          "name": "region_positive",
+          "type": "STRING",
+          "widget": {
+            "name": "region_positive"
+          },
+          "link": 10078
+        },
+        {
+          "label": "Region Negative",
+          "name": "region_negative",
+          "type": "STRING",
+          "widget": {
+            "name": "region_negative"
+          },
+          "link": 10079
+        }
+      ],
+      "outputs": [
+        {
+          "label": "1st Pass",
+          "name": "pass1",
+          "type": "IMAGE",
+          "links": [
+            10060
+          ]
+        },
+        {
+          "label": "2nd Pass",
+          "name": "pass2",
+          "type": "IMAGE",
+          "links": [
+            10061
+          ]
+        },
+        {
+          "label": "3rd Pass",
+          "name": "pass3",
+          "type": "IMAGE",
+          "links": [
+            10062
+          ]
+        },
+        {
+          "label": "Final",
+          "name": "final",
+          "type": "IMAGE",
+          "links": [
+            10025
+          ]
+        },
+        {
+          "label": "Pose Skeleton",
+          "name": "pose_preview",
+          "type": "IMAGE",
+          "links": [
+            10117
+          ]
+        }
+      ],
+      "title": "Settings · Pony XL",
+      "properties": {
+        "previewExposures": [],
+        "ponyStudioFacePromptAppearance": true,
+        "ponyStudioModeVisibility": true,
+        "ponyStudioInpaintSettings": true
+      },
+      "widgets_values": [
+        0,
+        "Text to Image",
+        "karras",
+        "euler_ancestral",
+        "karras",
+        "euler_ancestral",
+        7.5,
+        30,
+        "1.00 MP - 1024p",
+        "2:3 - Classic",
+        false,
+        true,
+        0.4,
+        false,
+        0.29999999999999993,
+        false,
+        0.8399999999999999,
+        false,
+        "4x-UltraSharp.pt",
+        "xinsir-openpose-sdxl.safetensors",
+        0.8,
+        "",
+        "",
+        ""
+      ],
+      "widgets_values_named": {
+        "seed": 0,
+        "mode": "Text to Image",
+        "scheduler": "karras",
+        "sampler_name": "euler_ancestral",
+        "inpaint_scheduler": "karras",
+        "inpaint_sampler": "euler_ancestral",
+        "cfg": 7.5,
+        "steps_total": 30,
+        "resolution_preset": "1.00 MP - 1024p",
+        "aspect_preset_when_not_image": "2:3 - Classic",
+        "swap_aspect_when_not_image": false,
+        "value": true,
+        "hires_denoise": 0.4,
+        "value_1": false,
+        "face_denoise": 0.29999999999999993,
+        "use_face_prompt": false,
+        "region_denoise": 0.8399999999999999,
+        "value_2": false,
+        "model_name": "4x-UltraSharp.pt",
+        "control_net_name": "xinsir-openpose-sdxl.safetensors",
+        "pose_strength": 0.8,
+        "face_prompt": "",
+        "region_positive": "",
+        "region_negative": ""
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 171,
+      "type": "DaSiWa_SeedControl",
+      "pos": [
+        38.58645486744656,
+        521.1258988944934
+      ],
+      "size": [
+        355,
+        198
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "seed",
+          "name": "seed",
+          "shape": 7,
+          "type": "INT",
+          "link": null
+        },
+        {
+          "localized_name": "seed_value",
+          "name": "seed_value",
+          "type": "INT",
+          "widget": {
+            "name": "seed_value"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "seed_control_state",
+          "name": "seed_control_state",
+          "type": "STRING",
+          "widget": {
+            "name": "seed_control_state"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "links": [
+            10038
+          ]
+        },
+        {
+          "localized_name": "noise",
+          "name": "noise",
+          "type": "NOISE",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "DaSiWa_SeedControl"
+      },
+      "widgets_values": [
+        0,
+        "{\"mode\":\"random\",\"last_seed\":\"0\",\"recent\":[]}",
+        ""
+      ],
+      "widgets_values_named": {
+        "seed": 0,
+        "seed_control_state": "{\"mode\":\"random\",\"last_seed\":\"0\",\"recent\":[]}",
+        "seed_value": ""
+      }
+    },
+    {
+      "id": 82,
+      "type": "CheckpointLoaderSimple",
+      "pos": [
+        36.439841150584925,
+        59.29322743372334
+      ],
+      "size": [
+        348.5601588494151,
+        98
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "ckpt_name",
+          "name": "ckpt_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "ckpt_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "MODEL",
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            10031
+          ]
+        },
+        {
+          "localized_name": "CLIP",
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            10032
+          ]
+        },
+        {
+          "localized_name": "VAE",
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            10033
+          ]
+        }
+      ],
+      "title": "Checkpoint",
+      "properties": {
+        "Node name for S&R": "CheckpointLoaderSimple"
+      },
+      "widgets_values": [
+        "CyberRealistic_PonySemi_V6.safetensors"
+      ],
+      "widgets_values_named": {
+        "ckpt_name": "CyberRealistic_PonySemi_V6.safetensors"
+      }
+    },
+    {
+      "id": 172,
+      "type": "LoadImage",
+      "pos": [
+        39.659761725877374,
+        791.9378555328965
+      ],
+      "size": [
+        355,
+        314.0000000000001
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "choose file to upload",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            10059
+          ]
+        },
+        {
+          "localized_name": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "title": "OpenPose · Reference Photo",
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "example.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "example.png",
+        "upload": "image"
+      },
+      "color": "#38253f",
+      "bgcolor": "#4b3455"
+    },
+    {
+      "id": 174,
+      "type": "PreviewImage",
+      "pos": [
+        1391.097065969342,
+        58.902934030657526
+      ],
+      "size": [
+        375,
+        475
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 10060
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "title": "1 · Base Generation",
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      }
+    },
+    {
+      "id": 175,
+      "type": "PreviewImage",
+      "pos": [
+        1791.097065969342,
+        58.902934030657526
+      ],
+      "size": [
+        375,
+        475
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 10061
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "title": "2 · After HiRes",
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      }
+    },
+    {
+      "id": 176,
+      "type": "PreviewImage",
+      "pos": [
+        1391.097065969342,
+        593.9029340306574
+      ],
+      "size": [
+        375,
+        475
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 10062
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "title": "3 · After FaceDetailer",
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      }
+    },
+    {
+      "id": 177,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        446.2684535599636,
+        674.1329144184143
+      ],
+      "size": [
+        410,
+        200
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "value",
+          "name": "value",
+          "type": "STRING",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "STRING",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            10070
+          ]
+        }
+      ],
+      "title": "Face Prompt · Enable FaceDetailer + Use Face Prompt",
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "value": ""
+      },
+      "color": "#38253f",
+      "bgcolor": "#4b3455"
+    },
+    {
+      "id": 178,
+      "type": "LoadImage",
+      "pos": [
+        36.43984115058491,
+        1500.2103681442522
+      ],
+      "size": [
+        355,
+        314
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "choose file to upload",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            10076
+          ]
+        },
+        {
+          "localized_name": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            10077
+          ]
+        }
+      ],
+      "title": "Mask Inpaint · Load Image & Edit Mask",
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "example.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "example.png",
+        "upload": "image"
+      },
+      "color": "#38253f",
+      "bgcolor": "#4b3455"
+    },
+    {
+      "id": 179,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        445.0975733507665,
+        1026.0996028764623
+      ],
+      "size": [
+        410,
+        185
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "value",
+          "name": "value",
+          "type": "STRING",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "STRING",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            10078
+          ]
+        }
+      ],
+      "title": "Region Positive",
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "value": ""
+      },
+      "color": "#38253f",
+      "bgcolor": "#4b3455"
+    },
+    {
+      "id": 180,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        446.07330685843084,
+        1253.1724023534703
+      ],
+      "size": [
+        410,
+        185
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "value",
+          "name": "value",
+          "type": "STRING",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "STRING",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            10079
+          ]
+        }
+      ],
+      "title": "Region Negative",
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "value": ""
+      },
+      "color": "#38253f",
+      "bgcolor": "#4b3455"
+    },
+    {
+      "id": 181,
+      "type": "PreviewImage",
+      "pos": [
+        38.586454867446555,
+        1149.8438338520982
+      ],
+      "size": [
+        355,
+        300
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 2,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 10117
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "title": "OpenPose · Detected Skeleton",
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      }
+    }
+  ],
+  "links": [
+    [
+      10031,
+      82,
+      0,
+      156,
+      0,
+      "MODEL"
+    ],
+    [
+      10032,
+      82,
+      1,
+      156,
+      1,
+      "CLIP"
+    ],
+    [
+      10033,
+      82,
+      2,
+      170,
+      2,
+      "VAE"
+    ],
+    [
+      10034,
+      156,
+      0,
+      170,
+      0,
+      "MODEL"
+    ],
+    [
+      10035,
+      156,
+      1,
+      170,
+      1,
+      "CLIP"
+    ],
+    [
+      10028,
+      156,
+      1,
+      86,
+      0,
+      "CLIP"
+    ],
+    [
+      10029,
+      156,
+      1,
+      87,
+      0,
+      "CLIP"
+    ],
+    [
+      10036,
+      86,
+      0,
+      170,
+      3,
+      "CONDITIONING"
+    ],
+    [
+      10037,
+      87,
+      0,
+      170,
+      4,
+      "CONDITIONING"
+    ],
+    [
+      10038,
+      171,
+      0,
+      170,
+      5,
+      "INT"
+    ],
+    [
+      10025,
+      170,
+      3,
+      140,
+      0,
+      "IMAGE"
+    ],
+    [
+      10059,
+      172,
+      0,
+      170,
+      26,
+      "IMAGE"
+    ],
+    [
+      10060,
+      170,
+      0,
+      174,
+      0,
+      "IMAGE"
+    ],
+    [
+      10061,
+      170,
+      1,
+      175,
+      0,
+      "IMAGE"
+    ],
+    [
+      10062,
+      170,
+      2,
+      176,
+      0,
+      "IMAGE"
+    ],
+    [
+      10070,
+      177,
+      0,
+      170,
+      27,
+      "STRING"
+    ],
+    [
+      10076,
+      178,
+      0,
+      170,
+      28,
+      "IMAGE"
+    ],
+    [
+      10077,
+      178,
+      1,
+      170,
+      29,
+      "MASK"
+    ],
+    [
+      10078,
+      179,
+      0,
+      170,
+      30,
+      "STRING"
+    ],
+    [
+      10079,
+      180,
+      0,
+      170,
+      31,
+      "STRING"
+    ],
+    [
+      10117,
+      170,
+      4,
+      181,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "Inputs",
+      "bounding": [
+        16.439841150584922,
+        4.293227433723279,
+        401.4398411505849,
+        728.0111623913274
+      ],
+      "color": "#516b74",
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "Prompts",
+      "bounding": [
+        426.07330685843084,
+        5.366534292154103,
+        450,
+        1455
+      ],
+      "color": "#596a54",
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "Settings",
+      "bounding": [
+        889.0242664923356,
+        5.854401045986295,
+        465,
+        1105
+      ],
+      "color": "#516b74",
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "Output",
+      "bounding": [
+        1371.097065969342,
+        3.90293403065753,
+        815,
+        1090
+      ],
+      "color": "#735a4c",
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "Image References",
+      "bounding": [
+        19.659761725877384,
+        741.9378555328965,
+        399.29322743372325,
+        1138.0111623913274
+      ],
+      "color": "#516b74",
+      "flags": {}
+    }
+  ],
+  "definitions": {
+    "subgraphs": [
+      {
+        "id": "6b2cfdf2-06c8-474e-a937-2e7497fc4420",
+        "version": 1,
+        "state": {
+          "lastGroupId": 14,
+          "lastNodeId": 834,
+          "lastLinkId": 10119,
+          "lastRerouteId": 0
+        },
+        "revision": 0,
+        "config": {},
+        "name": "Settings",
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            -950,
+            65,
+            185.12109375,
+            688
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            1810,
+            70,
+            128.5078125,
+            148
+          ]
+        },
+        "inputs": [
+          {
+            "id": "merged-model",
+            "name": "model",
+            "type": "MODEL",
+            "linkIds": [
+              3000,
+              3001,
+              3002,
+              10080
+            ],
+            "label": "Model",
+            "pos": [
+              -788.87890625,
+              89
+            ]
+          },
+          {
+            "id": "merged-clip",
+            "name": "clip",
+            "type": "CLIP",
+            "linkIds": [
+              3003,
+              10081,
+              10083,
+              10084
+            ],
+            "label": "CLIP",
+            "pos": [
+              -788.87890625,
+              109
+            ]
+          },
+          {
+            "id": "merged-vae",
+            "name": "vae",
+            "type": "VAE",
+            "linkIds": [
+              3004,
+              3005,
+              3006,
+              10082
+            ],
+            "label": "VAE",
+            "pos": [
+              -788.87890625,
+              129
+            ]
+          },
+          {
+            "id": "merged-positive",
+            "name": "positive",
+            "type": "CONDITIONING",
+            "linkIds": [
+              3009,
+              10048,
+              10107
+            ],
+            "label": "Positive",
+            "pos": [
+              -788.87890625,
+              149
+            ]
+          },
+          {
+            "id": "merged-negative",
+            "name": "negative",
+            "type": "CONDITIONING",
+            "linkIds": [
+              3012,
+              10049,
+              10110
+            ],
+            "label": "Negative",
+            "pos": [
+              -788.87890625,
+              169
+            ]
+          },
+          {
+            "id": "merged-seed",
+            "name": "seed",
+            "type": "INT",
+            "linkIds": [
+              3013,
+              3014,
+              3015,
+              10088
+            ],
+            "label": "Seed",
+            "pos": [
+              -788.87890625,
+              189
+            ]
+          },
+          {
+            "id": "566322e3-e85a-479e-8f60-d542f84cf204",
+            "name": "mode",
+            "type": "COMBO",
+            "linkIds": [
+              10106
+            ],
+            "label": "Mode",
+            "pos": [
+              -788.87890625,
+              209
+            ]
+          },
+          {
+            "id": "merged-scheduler",
+            "name": "scheduler",
+            "type": "COMBO",
+            "linkIds": [
+              8200
+            ],
+            "label": "⚙️ Scheduler",
+            "pos": [
+              -788.87890625,
+              229
+            ]
+          },
+          {
+            "id": "merged-sampler_name",
+            "name": "sampler_name",
+            "type": "COMBO",
+            "linkIds": [
+              8201
+            ],
+            "label": "⚙️ Sampler",
+            "pos": [
+              -788.87890625,
+              249
+            ]
+          },
+          {
+            "id": "193ca008-e223-4291-a0d0-c411e2fbc8b2",
+            "name": "inpaint_scheduler",
+            "type": "COMBO",
+            "linkIds": [
+              10118
+            ],
+            "label": "Inpaint Scheduler",
+            "pos": [
+              -788.87890625,
+              269
+            ]
+          },
+          {
+            "id": "859c0080-98e7-4cef-8821-5186d91b4414",
+            "name": "inpaint_sampler",
+            "type": "COMBO",
+            "linkIds": [
+              10119
+            ],
+            "label": "Inpaint Sampler",
+            "pos": [
+              -788.87890625,
+              289
+            ]
+          },
+          {
+            "id": "merged-cfg",
+            "name": "cfg",
+            "type": "FLOAT",
+            "linkIds": [
+              8202
+            ],
+            "label": "⚙️ CFG",
+            "pos": [
+              -788.87890625,
+              309
+            ]
+          },
+          {
+            "id": "merged-steps_total",
+            "name": "steps_total",
+            "type": "INT",
+            "linkIds": [
+              8203
+            ],
+            "label": "📊 Steps",
+            "pos": [
+              -788.87890625,
+              329
+            ]
+          },
+          {
+            "id": "merged-resolution_preset",
+            "name": "resolution_preset",
+            "type": "COMBO",
+            "linkIds": [
+              8204
+            ],
+            "label": "📐 Resolution Preset",
+            "pos": [
+              -788.87890625,
+              349
+            ]
+          },
+          {
+            "id": "merged-aspect_preset_when_not_image",
+            "name": "aspect_preset_when_not_image",
+            "type": "COMBO",
+            "linkIds": [
+              8205
+            ],
+            "label": "🔳 Aspect Ratio",
+            "pos": [
+              -788.87890625,
+              369
+            ]
+          },
+          {
+            "id": "merged-swap_aspect_when_not_image",
+            "name": "swap_aspect_when_not_image",
+            "type": "BOOLEAN",
+            "linkIds": [
+              8206
+            ],
+            "label": "🔃 Swap Aspect",
+            "pos": [
+              -788.87890625,
+              389
+            ]
+          },
+          {
+            "id": "merged-value",
+            "name": "value",
+            "type": "BOOLEAN",
+            "linkIds": [
+              8207
+            ],
+            "label": "⏩ 2ND PASS (HiRes)",
+            "pos": [
+              -788.87890625,
+              409
+            ]
+          },
+          {
+            "id": "merged-hires_denoise",
+            "name": "hires_denoise",
+            "type": "FLOAT",
+            "linkIds": [
+              8212
+            ],
+            "label": "🔥 HiRes Denoise",
+            "pos": [
+              -788.87890625,
+              429
+            ]
+          },
+          {
+            "id": "merged-value_1",
+            "name": "value_1",
+            "type": "BOOLEAN",
+            "linkIds": [
+              8208
+            ],
+            "label": "⏩ 3RD PASS (FaceDet)",
+            "pos": [
+              -788.87890625,
+              449
+            ]
+          },
+          {
+            "id": "merged-face_denoise",
+            "name": "face_denoise",
+            "type": "FLOAT",
+            "linkIds": [
+              8213
+            ],
+            "label": "🔥 FaceDetailer Denoise",
+            "pos": [
+              -788.87890625,
+              469
+            ]
+          },
+          {
+            "id": "ff50b258-f6f5-4469-bc5a-0271bbbec187",
+            "name": "use_face_prompt",
+            "type": "BOOLEAN",
+            "linkIds": [
+              10068
+            ],
+            "label": "Use Face Prompt",
+            "pos": [
+              -788.87890625,
+              489
+            ]
+          },
+          {
+            "id": "e65d0aa4-21c1-49f2-a9e2-9bc52366d575",
+            "name": "region_denoise",
+            "type": "FLOAT",
+            "linkIds": [
+              10075
+            ],
+            "label": "🔥 Region Denoise",
+            "pos": [
+              -788.87890625,
+              509
+            ]
+          },
+          {
+            "id": "merged-value_2",
+            "name": "value_2",
+            "type": "BOOLEAN",
+            "linkIds": [
+              8209
+            ],
+            "label": "🆙 Upscale",
+            "pos": [
+              -788.87890625,
+              529
+            ]
+          },
+          {
+            "id": "merged-model_name",
+            "name": "model_name",
+            "type": "COMBO",
+            "linkIds": [
+              8210
+            ],
+            "label": "Upscale Model",
+            "pos": [
+              -788.87890625,
+              549
+            ]
+          },
+          {
+            "id": "ad658b91-3844-4616-863b-56a27454b094",
+            "name": "control_net_name",
+            "type": "COMBO",
+            "linkIds": [
+              10057
+            ],
+            "label": "🦴 OpenPose Model",
+            "pos": [
+              -788.87890625,
+              569
+            ]
+          },
+          {
+            "id": "bac6ca40-3650-4f8f-b893-ea4fb8289351",
+            "name": "pose_strength",
+            "type": "FLOAT",
+            "linkIds": [
+              10056
+            ],
+            "label": "🔥 Pose Strength",
+            "pos": [
+              -788.87890625,
+              589
+            ]
+          },
+          {
+            "id": "546876d8-1e67-4258-81cb-3537afe8454a",
+            "name": "pose_image",
+            "type": "IMAGE",
+            "linkIds": [
+              10058,
+              10113
+            ],
+            "label": "Reference Photo",
+            "pos": [
+              -788.87890625,
+              609
+            ]
+          },
+          {
+            "id": "877dfc2a-1ad2-499a-ae67-dc98b6d85958",
+            "name": "face_prompt",
+            "type": "STRING",
+            "linkIds": [
+              10064
+            ],
+            "label": "Face Prompt",
+            "pos": [
+              -788.87890625,
+              629
+            ]
+          },
+          {
+            "id": "d0ed26a3-2425-434e-8fa3-e57725449dc6",
+            "name": "region_image",
+            "type": "IMAGE",
+            "linkIds": [
+              10071,
+              10093
+            ],
+            "label": "Inpaint Image",
+            "pos": [
+              -788.87890625,
+              649
+            ]
+          },
+          {
+            "id": "e87ad887-eeee-4438-ad7e-7305b0b478a8",
+            "name": "region_mask",
+            "type": "MASK",
+            "linkIds": [
+              10072
+            ],
+            "label": "Inpaint Mask",
+            "pos": [
+              -788.87890625,
+              669
+            ]
+          },
+          {
+            "id": "c6c7eca1-cedd-4aa7-9394-78ef0aa59560",
+            "name": "region_positive",
+            "type": "STRING",
+            "linkIds": [
+              10073
+            ],
+            "label": "Region Positive",
+            "pos": [
+              -788.87890625,
+              689
+            ]
+          },
+          {
+            "id": "dc50d76b-80da-45ce-8395-6f037701613e",
+            "name": "region_negative",
+            "type": "STRING",
+            "linkIds": [
+              10074
+            ],
+            "label": "Region Negative",
+            "pos": [
+              -788.87890625,
+              709
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "merged-pass1",
+            "name": "pass1",
+            "type": "IMAGE",
+            "linkIds": [
+              10095
+            ],
+            "label": "1st Pass",
+            "pos": [
+              1834,
+              94
+            ]
+          },
+          {
+            "id": "merged-pass2",
+            "name": "pass2",
+            "type": "IMAGE",
+            "linkIds": [
+              10098
+            ],
+            "label": "2nd Pass",
+            "pos": [
+              1834,
+              114
+            ]
+          },
+          {
+            "id": "merged-pass3",
+            "name": "pass3",
+            "type": "IMAGE",
+            "linkIds": [
+              10101
+            ],
+            "label": "3rd Pass",
+            "pos": [
+              1834,
+              134
+            ]
+          },
+          {
+            "id": "merged-final",
+            "name": "final",
+            "type": "IMAGE",
+            "linkIds": [
+              10104
+            ],
+            "label": "Final",
+            "pos": [
+              1834,
+              154
+            ]
+          },
+          {
+            "id": "a2c03e68-26a7-4a1f-88ab-8f0e8eed5bbc",
+            "name": "pose_preview",
+            "type": "IMAGE",
+            "linkIds": [
+              10116
+            ],
+            "label": "Pose Skeleton",
+            "pos": [
+              1834,
+              174
+            ]
+          }
+        ],
+        "widgets": [],
+        "nodes": [
+          {
+            "id": 807,
+            "type": "DaSiWa_ResolutionScaleCalculator",
+            "pos": [
+              -610,
+              80
+            ],
+            "size": [
+              350,
+              310
+            ],
+            "flags": {},
+            "order": 21,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "image",
+                "name": "image",
+                "shape": 7,
+                "type": "IMAGE",
+                "link": null
+              },
+              {
+                "localized_name": "resolution_preset",
+                "name": "resolution_preset",
+                "type": "COMBO",
+                "widget": {
+                  "name": "resolution_preset"
+                },
+                "link": 8204
+              },
+              {
+                "localized_name": "no_scale",
+                "name": "no_scale",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "no_scale"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "scale_from_image",
+                "name": "scale_from_image",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "scale_from_image"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "aspect_preset_when_not_image",
+                "name": "aspect_preset_when_not_image",
+                "type": "COMBO",
+                "widget": {
+                  "name": "aspect_preset_when_not_image"
+                },
+                "link": 8205
+              },
+              {
+                "localized_name": "swap_aspect_when_not_image",
+                "name": "swap_aspect_when_not_image",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "swap_aspect_when_not_image"
+                },
+                "link": 8206
+              },
+              {
+                "localized_name": "custom_aspect_width",
+                "name": "custom_aspect_width",
+                "type": "INT",
+                "widget": {
+                  "name": "custom_aspect_width"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "custom_aspect_height",
+                "name": "custom_aspect_height",
+                "type": "INT",
+                "widget": {
+                  "name": "custom_aspect_height"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "mode",
+                "name": "mode",
+                "type": "COMBO",
+                "widget": {
+                  "name": "mode"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "custom_divisor",
+                "name": "custom_divisor",
+                "type": "INT",
+                "widget": {
+                  "name": "custom_divisor"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "width_int",
+                "name": "width_int",
+                "type": "INT",
+                "links": [
+                  8104
+                ]
+              },
+              {
+                "localized_name": "height_int",
+                "name": "height_int",
+                "type": "INT",
+                "links": [
+                  8105
+                ]
+              },
+              {
+                "localized_name": "width_float",
+                "name": "width_float",
+                "type": "FLOAT",
+                "links": []
+              },
+              {
+                "localized_name": "height_float",
+                "name": "height_float",
+                "type": "FLOAT",
+                "links": []
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "DaSiWa_ResolutionScaleCalculator"
+            },
+            "widgets_values": [
+              "1.00 MP - 1024p",
+              false,
+              false,
+              "2:3 - Classic",
+              false,
+              16,
+              9,
+              "Standard",
+              8
+            ],
+            "widgets_values_named": {
+              "resolution_preset": "1.00 MP - 1024p",
+              "no_scale": false,
+              "scale_from_image": false,
+              "aspect_preset_when_not_image": "2:3 - Classic",
+              "swap_aspect_when_not_image": false,
+              "custom_aspect_width": 16,
+              "custom_aspect_height": 9,
+              "mode": "Standard",
+              "custom_divisor": 8
+            }
+          },
+          {
+            "id": 159,
+            "type": "KSampler Config (rgthree)",
+            "pos": [
+              -610,
+              435
+            ],
+            "size": [
+              273.4986328125,
+              234
+            ],
+            "flags": {},
+            "order": 12,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "steps_total",
+                "name": "steps_total",
+                "type": "INT",
+                "widget": {
+                  "name": "steps_total"
+                },
+                "link": 8203
+              },
+              {
+                "localized_name": "refiner_step",
+                "name": "refiner_step",
+                "type": "INT",
+                "widget": {
+                  "name": "refiner_step"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "cfg",
+                "name": "cfg",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "cfg"
+                },
+                "link": 8202
+              },
+              {
+                "localized_name": "sampler_name",
+                "name": "sampler_name",
+                "type": "COMBO",
+                "widget": {
+                  "name": "sampler_name"
+                },
+                "link": 8201
+              },
+              {
+                "localized_name": "scheduler",
+                "name": "scheduler",
+                "type": "COMBO",
+                "widget": {
+                  "name": "scheduler"
+                },
+                "link": 8200
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "STEPS",
+                "name": "STEPS",
+                "type": "INT",
+                "links": [
+                  8100,
+                  10089
+                ]
+              },
+              {
+                "localized_name": "REFINER_STEP",
+                "name": "REFINER_STEP",
+                "type": "INT",
+                "links": []
+              },
+              {
+                "localized_name": "CFG",
+                "name": "CFG",
+                "type": "FLOAT",
+                "links": [
+                  8101,
+                  10090
+                ]
+              },
+              {
+                "localized_name": "SAMPLER",
+                "name": "SAMPLER",
+                "type": "COMBO",
+                "links": [
+                  8102
+                ]
+              },
+              {
+                "localized_name": "SCHEDULER",
+                "name": "SCHEDULER",
+                "type": "COMBO",
+                "links": [
+                  8103
+                ]
+              }
+            ],
+            "title": "Settings: 1st Pass Sampler Config",
+            "properties": {
+              "Node name for S&R": "KSampler Config (rgthree)"
+            },
+            "widgets_values": [
+              30,
+              24,
+              7.5,
+              "euler_ancestral",
+              "karras"
+            ],
+            "widgets_values_named": {
+              "steps_total": 30,
+              "refiner_step": 24,
+              "cfg": 7.5,
+              "sampler_name": "euler_ancestral",
+              "scheduler": "karras"
+            }
+          },
+          {
+            "id": 160,
+            "type": "PrimitiveBoolean",
+            "pos": [
+              -610,
+              715
+            ],
+            "size": [
+              270,
+              58
+            ],
+            "flags": {},
+            "order": 13,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "value",
+                "name": "value",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "value"
+                },
+                "link": 8207
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "BOOLEAN",
+                "name": "BOOLEAN",
+                "type": "BOOLEAN",
+                "links": [
+                  10042
+                ]
+              }
+            ],
+            "title": "Settings: HiRes (2nd Pass)",
+            "properties": {
+              "Node name for S&R": "PrimitiveBoolean"
+            },
+            "widgets_values": [
+              true
+            ],
+            "widgets_values_named": {
+              "value": true
+            }
+          },
+          {
+            "id": 161,
+            "type": "PrimitiveBoolean",
+            "pos": [
+              -610,
+              815
+            ],
+            "size": [
+              270,
+              58
+            ],
+            "flags": {},
+            "order": 14,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "value",
+                "name": "value",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "value"
+                },
+                "link": 8208
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "BOOLEAN",
+                "name": "BOOLEAN",
+                "type": "BOOLEAN",
+                "links": [
+                  8107
+                ]
+              }
+            ],
+            "title": "Settings: FaceDetailer (3rd Pass)",
+            "properties": {
+              "Node name for S&R": "PrimitiveBoolean"
+            },
+            "widgets_values": [
+              true
+            ],
+            "widgets_values_named": {
+              "value": true
+            }
+          },
+          {
+            "id": 162,
+            "type": "PrimitiveBoolean",
+            "pos": [
+              -610,
+              915
+            ],
+            "size": [
+              270,
+              58
+            ],
+            "flags": {},
+            "order": 15,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "value",
+                "name": "value",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "value"
+                },
+                "link": 8209
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "BOOLEAN",
+                "name": "BOOLEAN",
+                "type": "BOOLEAN",
+                "links": [
+                  8108
+                ]
+              }
+            ],
+            "title": "Settings: Upscale",
+            "properties": {
+              "Node name for S&R": "PrimitiveBoolean"
+            },
+            "widgets_values": [
+              false
+            ],
+            "widgets_values_named": {
+              "value": false
+            }
+          },
+          {
+            "id": 163,
+            "type": "UpscaleModelLoader",
+            "pos": [
+              1440,
+              80
+            ],
+            "size": [
+              270,
+              58
+            ],
+            "flags": {},
+            "order": 16,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "model_name",
+                "name": "model_name",
+                "type": "COMBO",
+                "widget": {
+                  "name": "model_name"
+                },
+                "link": 8210
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "UPSCALE_MODEL",
+                "name": "UPSCALE_MODEL",
+                "type": "UPSCALE_MODEL",
+                "links": [
+                  8109
+                ]
+              }
+            ],
+            "title": "Settings: Upscale Model",
+            "properties": {
+              "Node name for S&R": "UpscaleModelLoader"
+            },
+            "widgets_values": [
+              "4x-UltraSharp.pt"
+            ],
+            "widgets_values_named": {
+              "model_name": "4x-UltraSharp.pt"
+            }
+          },
+          {
+            "id": 88,
+            "type": "EmptyLatentImage",
+            "pos": [
+              -130,
+              80
+            ],
+            "size": [
+              270,
+              106
+            ],
+            "flags": {},
+            "order": 4,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "width",
+                "name": "width",
+                "type": "INT",
+                "widget": {
+                  "name": "width"
+                },
+                "link": 8104
+              },
+              {
+                "localized_name": "height",
+                "name": "height",
+                "type": "INT",
+                "widget": {
+                  "name": "height"
+                },
+                "link": 8105
+              },
+              {
+                "localized_name": "batch_size",
+                "name": "batch_size",
+                "type": "INT",
+                "widget": {
+                  "name": "batch_size"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "LATENT",
+                "name": "LATENT",
+                "type": "LATENT",
+                "links": [
+                  3027
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "EmptyLatentImage"
+            },
+            "widgets_values": [
+              1024,
+              1024,
+              1
+            ],
+            "widgets_values_named": {
+              "width": 1024,
+              "height": 1024,
+              "batch_size": 1
+            }
+          },
+          {
+            "id": 84,
+            "type": "KSampler",
+            "pos": [
+              -130,
+              225
+            ],
+            "size": [
+              270,
+              474
+            ],
+            "flags": {
+              "collapsed": false
+            },
+            "order": 3,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "model",
+                "name": "model",
+                "type": "MODEL",
+                "link": 3000
+              },
+              {
+                "localized_name": "positive",
+                "name": "positive",
+                "type": "CONDITIONING",
+                "link": 10051
+              },
+              {
+                "localized_name": "negative",
+                "name": "negative",
+                "type": "CONDITIONING",
+                "link": 10052
+              },
+              {
+                "localized_name": "latent_image",
+                "name": "latent_image",
+                "type": "LATENT",
+                "link": 3027
+              },
+              {
+                "localized_name": "seed",
+                "name": "seed",
+                "type": "INT",
+                "widget": {
+                  "name": "seed"
+                },
+                "link": 3013
+              },
+              {
+                "localized_name": "steps",
+                "name": "steps",
+                "type": "INT",
+                "widget": {
+                  "name": "steps"
+                },
+                "link": 8100
+              },
+              {
+                "localized_name": "cfg",
+                "name": "cfg",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "cfg"
+                },
+                "link": 8101
+              },
+              {
+                "localized_name": "sampler_name",
+                "name": "sampler_name",
+                "type": "COMBO",
+                "widget": {
+                  "name": "sampler_name"
+                },
+                "link": 8102
+              },
+              {
+                "localized_name": "scheduler",
+                "name": "scheduler",
+                "type": "COMBO",
+                "widget": {
+                  "name": "scheduler"
+                },
+                "link": 8103
+              },
+              {
+                "localized_name": "denoise",
+                "name": "denoise",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "denoise"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "LATENT",
+                "name": "LATENT",
+                "type": "LATENT",
+                "links": [
+                  3028,
+                  3043
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "KSampler"
+            },
+            "widgets_values": [
+              0,
+              "randomize",
+              30,
+              7,
+              "euler_ancestral",
+              "simple",
+              1
+            ],
+            "widgets_values_named": {
+              "seed": 0,
+              "control_after_generate": "randomize",
+              "steps": 30,
+              "cfg": 7,
+              "sampler_name": "euler_ancestral",
+              "scheduler": "simple",
+              "denoise": 1
+            }
+          },
+          {
+            "id": 89,
+            "type": "VAEDecode",
+            "pos": [
+              -130,
+              750
+            ],
+            "size": [
+              140,
+              46
+            ],
+            "flags": {},
+            "order": 5,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "samples",
+                "name": "samples",
+                "type": "LATENT",
+                "link": 3028
+              },
+              {
+                "localized_name": "vae",
+                "name": "vae",
+                "type": "VAE",
+                "link": 3004
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "IMAGE",
+                "name": "IMAGE",
+                "type": "IMAGE",
+                "links": [
+                  3044,
+                  8300,
+                  10040
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "VAEDecode"
+            }
+          },
+          {
+            "id": 167,
+            "type": "ComfySwitchNode",
+            "pos": [
+              240,
+              855
+            ],
+            "size": [
+              270,
+              78
+            ],
+            "flags": {},
+            "order": 18,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "on_false",
+                "name": "on_false",
+                "shape": 7,
+                "type": "IMAGE",
+                "link": 10040
+              },
+              {
+                "localized_name": "on_true",
+                "name": "on_true",
+                "shape": 7,
+                "type": "IMAGE",
+                "link": 10041
+              },
+              {
+                "localized_name": "switch",
+                "name": "switch",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "switch"
+                },
+                "link": 10042
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "output",
+                "name": "output",
+                "type": "IMAGE",
+                "links": [
+                  10045,
+                  10046,
+                  10047
+                ]
+              }
+            ],
+            "title": "HiRes or base image",
+            "properties": {
+              "Node name for S&R": "ComfySwitchNode"
+            },
+            "widgets_values": [
+              false
+            ],
+            "widgets_values_named": {
+              "switch": false
+            }
+          },
+          {
+            "id": 91,
+            "type": "LatentUpscaleBy",
+            "pos": [
+              240,
+              80
+            ],
+            "size": [
+              270,
+              82
+            ],
+            "flags": {},
+            "order": 6,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "samples",
+                "name": "samples",
+                "type": "LATENT",
+                "link": 3043
+              },
+              {
+                "localized_name": "upscale_method",
+                "name": "upscale_method",
+                "type": "COMBO",
+                "widget": {
+                  "name": "upscale_method"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "scale_by",
+                "name": "scale_by",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "scale_by"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "LATENT",
+                "name": "LATENT",
+                "type": "LATENT",
+                "links": [
+                  10039
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "LatentUpscaleBy"
+            },
+            "widgets_values": [
+              "bislerp",
+              1.5
+            ],
+            "widgets_values_named": {
+              "upscale_method": "bislerp",
+              "scale_by": 1.5
+            }
+          },
+          {
+            "id": 92,
+            "type": "KSampler",
+            "pos": [
+              240,
+              225
+            ],
+            "size": [
+              270,
+              474
+            ],
+            "flags": {},
+            "order": 7,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "model",
+                "name": "model",
+                "type": "MODEL",
+                "link": 3001
+              },
+              {
+                "localized_name": "positive",
+                "name": "positive",
+                "type": "CONDITIONING",
+                "link": 3008
+              },
+              {
+                "localized_name": "negative",
+                "name": "negative",
+                "type": "CONDITIONING",
+                "link": 3011
+              },
+              {
+                "localized_name": "latent_image",
+                "name": "latent_image",
+                "type": "LATENT",
+                "link": 10039
+              },
+              {
+                "localized_name": "seed",
+                "name": "seed",
+                "type": "INT",
+                "widget": {
+                  "name": "seed"
+                },
+                "link": 3014
+              },
+              {
+                "localized_name": "steps",
+                "name": "steps",
+                "type": "INT",
+                "widget": {
+                  "name": "steps"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "cfg",
+                "name": "cfg",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "cfg"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "sampler_name",
+                "name": "sampler_name",
+                "type": "COMBO",
+                "widget": {
+                  "name": "sampler_name"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "scheduler",
+                "name": "scheduler",
+                "type": "COMBO",
+                "widget": {
+                  "name": "scheduler"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "denoise",
+                "name": "denoise",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "denoise"
+                },
+                "link": 8212
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "LATENT",
+                "name": "LATENT",
+                "type": "LATENT",
+                "links": [
+                  3033
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "KSampler"
+            },
+            "widgets_values": [
+              0,
+              "randomize",
+              20,
+              8,
+              "euler_ancestral",
+              "simple",
+              0.4
+            ],
+            "widgets_values_named": {
+              "seed": 0,
+              "control_after_generate": "randomize",
+              "steps": 20,
+              "cfg": 8,
+              "sampler_name": "euler_ancestral",
+              "scheduler": "simple",
+              "denoise": 0.4
+            }
+          },
+          {
+            "id": 93,
+            "type": "VAEDecode",
+            "pos": [
+              240,
+              750
+            ],
+            "size": [
+              140,
+              46
+            ],
+            "flags": {},
+            "order": 8,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "samples",
+                "name": "samples",
+                "type": "LATENT",
+                "link": 3033
+              },
+              {
+                "localized_name": "vae",
+                "name": "vae",
+                "type": "VAE",
+                "link": 3005
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "IMAGE",
+                "name": "IMAGE",
+                "type": "IMAGE",
+                "links": [
+                  10041
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "VAEDecode"
+            }
+          },
+          {
+            "id": 168,
+            "type": "ComfySwitchNode",
+            "pos": [
+              605,
+              365
+            ],
+            "size": [
+              270,
+              78
+            ],
+            "flags": {},
+            "order": 19,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "on_false",
+                "name": "on_false",
+                "shape": 7,
+                "type": "IMAGE",
+                "link": 10043
+              },
+              {
+                "localized_name": "on_true",
+                "name": "on_true",
+                "shape": 7,
+                "type": "IMAGE",
+                "link": 3035
+              },
+              {
+                "localized_name": "switch",
+                "name": "switch",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "switch"
+                },
+                "link": 8107
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "output",
+                "name": "output",
+                "type": "IMAGE",
+                "links": [
+                  3039,
+                  3041,
+                  3047,
+                  10101,
+                  10102
+                ]
+              }
+            ],
+            "title": "Switch: FaceDetailer (IMAGE)",
+            "properties": {
+              "Node name for S&R": "ComfySwitchNode"
+            },
+            "widgets_values": [
+              false
+            ],
+            "widgets_values_named": {
+              "switch": false
+            }
+          },
+          {
+            "id": 120,
+            "type": "SAMLoader",
+            "pos": [
+              605,
+              80
+            ],
+            "size": [
+              270,
+              82
+            ],
+            "flags": {
+              "collapsed": true
+            },
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "model_name",
+                "name": "model_name",
+                "type": "COMBO",
+                "widget": {
+                  "name": "model_name"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "device_mode",
+                "name": "device_mode",
+                "type": "COMBO",
+                "widget": {
+                  "name": "device_mode"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "SAM_MODEL",
+                "name": "SAM_MODEL",
+                "type": "SAM_MODEL",
+                "links": [
+                  3037
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "SAMLoader"
+            },
+            "widgets_values": [
+              "sam_vit_b_01ec64.pth",
+              "AUTO"
+            ],
+            "widgets_values_named": {
+              "model_name": "sam_vit_b_01ec64.pth",
+              "device_mode": "AUTO"
+            }
+          },
+          {
+            "id": 122,
+            "type": "UltralyticsDetectorProvider",
+            "pos": [
+              605,
+              215
+            ],
+            "size": [
+              279.0767578125,
+              78
+            ],
+            "flags": {
+              "collapsed": true
+            },
+            "order": 1,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "model_name",
+                "name": "model_name",
+                "type": "COMBO",
+                "widget": {
+                  "name": "model_name"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "BBOX_DETECTOR",
+                "name": "BBOX_DETECTOR",
+                "type": "BBOX_DETECTOR",
+                "links": [
+                  3038
+                ]
+              },
+              {
+                "localized_name": "SEGM_DETECTOR",
+                "name": "SEGM_DETECTOR",
+                "type": "SEGM_DETECTOR",
+                "links": []
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "UltralyticsDetectorProvider"
+            },
+            "widgets_values": [
+              "bbox/face_yolov8m.pt"
+            ],
+            "widgets_values_named": {
+              "model_name": "bbox/face_yolov8m.pt"
+            }
+          },
+          {
+            "id": 111,
+            "type": "FaceDetailer",
+            "pos": [
+              940,
+              80
+            ],
+            "size": [
+              400,
+              1168
+            ],
+            "flags": {},
+            "order": 10,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "image",
+                "name": "image",
+                "type": "IMAGE",
+                "link": 10044
+              },
+              {
+                "localized_name": "model",
+                "name": "model",
+                "type": "MODEL",
+                "link": 3002
+              },
+              {
+                "localized_name": "clip",
+                "name": "clip",
+                "type": "CLIP",
+                "link": 3003
+              },
+              {
+                "localized_name": "vae",
+                "name": "vae",
+                "type": "VAE",
+                "link": 3006
+              },
+              {
+                "localized_name": "positive",
+                "name": "positive",
+                "type": "CONDITIONING",
+                "link": 3009
+              },
+              {
+                "localized_name": "negative",
+                "name": "negative",
+                "type": "CONDITIONING",
+                "link": 3012
+              },
+              {
+                "localized_name": "bbox_detector",
+                "name": "bbox_detector",
+                "type": "BBOX_DETECTOR",
+                "link": 3038
+              },
+              {
+                "localized_name": "sam_model_opt",
+                "name": "sam_model_opt",
+                "shape": 7,
+                "type": "SAM_MODEL",
+                "link": 3037
+              },
+              {
+                "localized_name": "segm_detector_opt",
+                "name": "segm_detector_opt",
+                "shape": 7,
+                "type": "SEGM_DETECTOR",
+                "link": null
+              },
+              {
+                "localized_name": "detailer_hook",
+                "name": "detailer_hook",
+                "shape": 7,
+                "type": "DETAILER_HOOK",
+                "link": null
+              },
+              {
+                "localized_name": "scheduler_func_opt",
+                "name": "scheduler_func_opt",
+                "shape": 7,
+                "type": "SCHEDULER_FUNC",
+                "link": null
+              },
+              {
+                "localized_name": "guide_size",
+                "name": "guide_size",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "guide_size"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "guide_size_for",
+                "name": "guide_size_for",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "guide_size_for"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "max_size",
+                "name": "max_size",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "max_size"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "seed",
+                "name": "seed",
+                "type": "INT",
+                "widget": {
+                  "name": "seed"
+                },
+                "link": 3015
+              },
+              {
+                "localized_name": "steps",
+                "name": "steps",
+                "type": "INT",
+                "widget": {
+                  "name": "steps"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "cfg",
+                "name": "cfg",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "cfg"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "sampler_name",
+                "name": "sampler_name",
+                "type": "COMBO",
+                "widget": {
+                  "name": "sampler_name"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "scheduler",
+                "name": "scheduler",
+                "type": "COMBO",
+                "widget": {
+                  "name": "scheduler"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "denoise",
+                "name": "denoise",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "denoise"
+                },
+                "link": 8213
+              },
+              {
+                "localized_name": "feather",
+                "name": "feather",
+                "type": "INT",
+                "widget": {
+                  "name": "feather"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "noise_mask",
+                "name": "noise_mask",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "noise_mask"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "force_inpaint",
+                "name": "force_inpaint",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "force_inpaint"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "bbox_threshold",
+                "name": "bbox_threshold",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "bbox_threshold"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "bbox_dilation",
+                "name": "bbox_dilation",
+                "type": "INT",
+                "widget": {
+                  "name": "bbox_dilation"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "bbox_crop_factor",
+                "name": "bbox_crop_factor",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "bbox_crop_factor"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "sam_detection_hint",
+                "name": "sam_detection_hint",
+                "type": "COMBO",
+                "widget": {
+                  "name": "sam_detection_hint"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "sam_dilation",
+                "name": "sam_dilation",
+                "type": "INT",
+                "widget": {
+                  "name": "sam_dilation"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "sam_threshold",
+                "name": "sam_threshold",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "sam_threshold"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "sam_bbox_expansion",
+                "name": "sam_bbox_expansion",
+                "type": "INT",
+                "widget": {
+                  "name": "sam_bbox_expansion"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "sam_mask_hint_threshold",
+                "name": "sam_mask_hint_threshold",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "sam_mask_hint_threshold"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "sam_mask_hint_use_negative",
+                "name": "sam_mask_hint_use_negative",
+                "type": "COMBO",
+                "widget": {
+                  "name": "sam_mask_hint_use_negative"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "drop_size",
+                "name": "drop_size",
+                "type": "INT",
+                "widget": {
+                  "name": "drop_size"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "wildcard",
+                "name": "wildcard",
+                "type": "STRING",
+                "widget": {
+                  "name": "wildcard"
+                },
+                "link": 10069
+              },
+              {
+                "localized_name": "cycle",
+                "name": "cycle",
+                "type": "INT",
+                "widget": {
+                  "name": "cycle"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "inpaint_model",
+                "name": "inpaint_model",
+                "shape": 7,
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "inpaint_model"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "noise_mask_feather",
+                "name": "noise_mask_feather",
+                "shape": 7,
+                "type": "INT",
+                "widget": {
+                  "name": "noise_mask_feather"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "tiled_encode",
+                "name": "tiled_encode",
+                "shape": 7,
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "tiled_encode"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "tiled_decode",
+                "name": "tiled_decode",
+                "shape": 7,
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "tiled_decode"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "image",
+                "name": "image",
+                "type": "IMAGE",
+                "links": [
+                  3035
+                ]
+              },
+              {
+                "localized_name": "cropped_refined",
+                "name": "cropped_refined",
+                "shape": 6,
+                "type": "IMAGE",
+                "links": []
+              },
+              {
+                "localized_name": "cropped_enhanced_alpha",
+                "name": "cropped_enhanced_alpha",
+                "shape": 6,
+                "type": "IMAGE",
+                "links": []
+              },
+              {
+                "localized_name": "mask",
+                "name": "mask",
+                "type": "MASK",
+                "links": []
+              },
+              {
+                "localized_name": "detailer_pipe",
+                "name": "detailer_pipe",
+                "type": "DETAILER_PIPE",
+                "links": []
+              },
+              {
+                "localized_name": "cnet_images",
+                "name": "cnet_images",
+                "shape": 6,
+                "type": "IMAGE",
+                "links": []
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "FaceDetailer"
+            },
+            "widgets_values": [
+              512,
+              true,
+              1024,
+              0,
+              "randomize",
+              20,
+              8,
+              "euler_ancestral",
+              "simple",
+              0.35,
+              5,
+              true,
+              true,
+              0.5,
+              10,
+              3,
+              "center-1",
+              0,
+              0.93,
+              0,
+              0.7,
+              "False",
+              10,
+              "",
+              1,
+              false,
+              20,
+              false,
+              false
+            ],
+            "widgets_values_named": {
+              "guide_size": 512,
+              "guide_size_for": true,
+              "max_size": 1024,
+              "seed": 0,
+              "control_after_generate": "randomize",
+              "steps": 20,
+              "cfg": 8,
+              "sampler_name": "euler_ancestral",
+              "scheduler": "simple",
+              "denoise": 0.35,
+              "feather": 5,
+              "noise_mask": true,
+              "force_inpaint": true,
+              "bbox_threshold": 0.5,
+              "bbox_dilation": 10,
+              "bbox_crop_factor": 3,
+              "sam_detection_hint": "center-1",
+              "sam_dilation": 0,
+              "sam_threshold": 0.93,
+              "sam_bbox_expansion": 0,
+              "sam_mask_hint_threshold": 0.7,
+              "sam_mask_hint_use_negative": "False",
+              "drop_size": 10,
+              "wildcard": "",
+              "cycle": 1,
+              "inpaint_model": false,
+              "noise_mask_feather": 20,
+              "tiled_encode": false,
+              "tiled_decode": false
+            }
+          },
+          {
+            "id": 169,
+            "type": "ComfySwitchNode",
+            "pos": [
+              1440,
+              350
+            ],
+            "size": [
+              270,
+              78
+            ],
+            "flags": {},
+            "order": 20,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "on_false",
+                "name": "on_false",
+                "shape": 7,
+                "type": "IMAGE",
+                "link": 3039
+              },
+              {
+                "localized_name": "on_true",
+                "name": "on_true",
+                "shape": 7,
+                "type": "IMAGE",
+                "link": 3040
+              },
+              {
+                "localized_name": "switch",
+                "name": "switch",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "switch"
+                },
+                "link": 8108
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "output",
+                "name": "output",
+                "type": "IMAGE",
+                "links": [
+                  8303
+                ]
+              }
+            ],
+            "title": "Switch: Upscale (IMAGE)",
+            "properties": {
+              "Node name for S&R": "ComfySwitchNode"
+            },
+            "widgets_values": [
+              false
+            ],
+            "widgets_values_named": {
+              "switch": false
+            }
+          },
+          {
+            "id": 165,
+            "type": "ImageUpscaleWithModel",
+            "pos": [
+              1440,
+              220
+            ],
+            "size": [
+              233.5689453125,
+              46
+            ],
+            "flags": {},
+            "order": 17,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "upscale_model",
+                "name": "upscale_model",
+                "type": "UPSCALE_MODEL",
+                "link": 8109
+              },
+              {
+                "localized_name": "image",
+                "name": "image",
+                "type": "IMAGE",
+                "link": 3041
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "IMAGE",
+                "name": "IMAGE",
+                "type": "IMAGE",
+                "links": [
+                  3040
+                ]
+              }
+            ],
+            "title": "Upscale: Model",
+            "properties": {
+              "Node name for S&R": "ImageUpscaleWithModel"
+            }
+          },
+          {
+            "id": 95,
+            "type": "Image Comparer (rgthree)",
+            "pos": [
+              -130,
+              1990
+            ],
+            "size": [
+              638.2294764861941,
+              363.4996243425994
+            ],
+            "flags": {},
+            "order": 9,
+            "mode": 2,
+            "inputs": [
+              {
+                "dir": 3,
+                "name": "image_a",
+                "shape": 7,
+                "type": "IMAGE",
+                "link": 3044
+              },
+              {
+                "dir": 3,
+                "name": "image_b",
+                "shape": 7,
+                "type": "IMAGE",
+                "link": 10045
+              }
+            ],
+            "outputs": [
+              {
+                "dir": 4,
+                "name": "images",
+                "type": "IMAGE",
+                "links": []
+              }
+            ],
+            "title": "1st ↔ 2nd Pass",
+            "properties": {
+              "comparer_mode": "Slide",
+              "Node name for S&R": "Image Comparer (rgthree)"
+            },
+            "widgets_values": [
+              []
+            ],
+            "widgets_values_named": {
+              "rgthree_comparer": {
+                "images": []
+              }
+            }
+          },
+          {
+            "id": 141,
+            "type": "Image Comparer (rgthree)",
+            "pos": [
+              560,
+              1990
+            ],
+            "size": [
+              638.2294764861941,
+              363.4996243425994
+            ],
+            "flags": {},
+            "order": 11,
+            "mode": 2,
+            "inputs": [
+              {
+                "dir": 3,
+                "name": "image_a",
+                "shape": 7,
+                "type": "IMAGE",
+                "link": 10046
+              },
+              {
+                "dir": 3,
+                "name": "image_b",
+                "shape": 7,
+                "type": "IMAGE",
+                "link": 3047
+              }
+            ],
+            "outputs": [
+              {
+                "dir": 4,
+                "name": "images",
+                "type": "IMAGE",
+                "links": []
+              }
+            ],
+            "title": "2nd ↔ 3rd Pass",
+            "properties": {
+              "comparer_mode": "Slide",
+              "Node name for S&R": "Image Comparer (rgthree)"
+            },
+            "widgets_values": [
+              []
+            ],
+            "widgets_values_named": {
+              "rgthree_comparer": {
+                "images": []
+              }
+            }
+          },
+          {
+            "id": 814,
+            "type": "ControlNetLoader",
+            "pos": [
+              -610,
+              -360
+            ],
+            "size": [
+              320,
+              70
+            ],
+            "flags": {},
+            "order": 22,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "control_net_name",
+                "name": "control_net_name",
+                "type": "COMBO",
+                "widget": {
+                  "name": "control_net_name"
+                },
+                "link": 10057
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "CONTROL_NET",
+                "name": "CONTROL_NET",
+                "type": "CONTROL_NET",
+                "links": [
+                  10050
+                ]
+              }
+            ],
+            "title": "SDXL OpenPose Weights",
+            "properties": {
+              "Node name for S&R": "ControlNetLoader"
+            },
+            "widgets_values": [
+              "xinsir-openpose-sdxl.safetensors"
+            ],
+            "widgets_values_named": {
+              "control_net_name": "xinsir-openpose-sdxl.safetensors"
+            }
+          },
+          {
+            "id": 815,
+            "type": "ControlNetApplyAdvanced",
+            "pos": [
+              -240,
+              -360
+            ],
+            "size": [
+              325,
+              220
+            ],
+            "flags": {},
+            "order": 23,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "positive",
+                "name": "positive",
+                "type": "CONDITIONING",
+                "link": 10048
+              },
+              {
+                "localized_name": "negative",
+                "name": "negative",
+                "type": "CONDITIONING",
+                "link": 10049
+              },
+              {
+                "localized_name": "control_net",
+                "name": "control_net",
+                "type": "CONTROL_NET",
+                "link": 10050
+              },
+              {
+                "localized_name": "image",
+                "name": "image",
+                "type": "IMAGE",
+                "link": 10063
+              },
+              {
+                "localized_name": "vae",
+                "name": "vae",
+                "shape": 7,
+                "type": "VAE",
+                "link": null
+              },
+              {
+                "localized_name": "strength",
+                "name": "strength",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "strength"
+                },
+                "link": 10056
+              },
+              {
+                "localized_name": "start_percent",
+                "name": "start_percent",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "start_percent"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "end_percent",
+                "name": "end_percent",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "end_percent"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "positive",
+                "name": "positive",
+                "type": "CONDITIONING",
+                "links": [
+                  10108
+                ]
+              },
+              {
+                "localized_name": "negative",
+                "name": "negative",
+                "type": "CONDITIONING",
+                "links": [
+                  10111
+                ]
+              }
+            ],
+            "title": "OpenPose · Base Pass",
+            "properties": {
+              "Node name for S&R": "ControlNetApplyAdvanced"
+            },
+            "widgets_values": [
+              0.8,
+              0,
+              0.85
+            ],
+            "widgets_values_named": {
+              "strength": 0.8,
+              "start_percent": 0,
+              "end_percent": 0.85
+            }
+          },
+          {
+            "id": 817,
+            "type": "DWPreprocessor",
+            "pos": [
+              -1000,
+              -360
+            ],
+            "size": [
+              330,
+              250
+            ],
+            "flags": {},
+            "order": 24,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "image",
+                "name": "image",
+                "type": "IMAGE",
+                "link": 10058
+              },
+              {
+                "localized_name": "detect_hand",
+                "name": "detect_hand",
+                "shape": 7,
+                "type": "COMBO",
+                "widget": {
+                  "name": "detect_hand"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "detect_body",
+                "name": "detect_body",
+                "shape": 7,
+                "type": "COMBO",
+                "widget": {
+                  "name": "detect_body"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "detect_face",
+                "name": "detect_face",
+                "shape": 7,
+                "type": "COMBO",
+                "widget": {
+                  "name": "detect_face"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "resolution",
+                "name": "resolution",
+                "shape": 7,
+                "type": "INT",
+                "widget": {
+                  "name": "resolution"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "bbox_detector",
+                "name": "bbox_detector",
+                "shape": 7,
+                "type": "COMBO",
+                "widget": {
+                  "name": "bbox_detector"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "pose_estimator",
+                "name": "pose_estimator",
+                "shape": 7,
+                "type": "COMBO",
+                "widget": {
+                  "name": "pose_estimator"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "scale_stick_for_xinsr_cn",
+                "name": "scale_stick_for_xinsr_cn",
+                "shape": 7,
+                "type": "COMBO",
+                "widget": {
+                  "name": "scale_stick_for_xinsr_cn"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "IMAGE",
+                "name": "IMAGE",
+                "type": "IMAGE",
+                "links": [
+                  10063,
+                  10114
+                ]
+              },
+              {
+                "localized_name": "POSE_KEYPOINT",
+                "name": "POSE_KEYPOINT",
+                "type": "POSE_KEYPOINT",
+                "links": []
+              }
+            ],
+            "title": "Extract Pose from Photo",
+            "properties": {
+              "Node name for S&R": "DWPreprocessor"
+            },
+            "widgets_values": [
+              "enable",
+              "enable",
+              "disable",
+              768,
+              "yolox_l.onnx",
+              "dw-ll_ucoco_384.onnx",
+              "enable"
+            ],
+            "widgets_values_named": {
+              "detect_hand": "enable",
+              "detect_body": "enable",
+              "detect_face": "disable",
+              "resolution": 768,
+              "bbox_detector": "yolox_l.onnx",
+              "pose_estimator": "dw-ll_ucoco_384.onnx",
+              "scale_stick_for_xinsr_cn": "enable"
+            }
+          },
+          {
+            "id": 818,
+            "type": "StringTrim",
+            "pos": [
+              620,
+              1490
+            ],
+            "size": [
+              300,
+              150
+            ],
+            "flags": {},
+            "order": 25,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "string",
+                "name": "string",
+                "type": "STRING",
+                "widget": {
+                  "name": "string"
+                },
+                "link": 10064
+              },
+              {
+                "localized_name": "mode",
+                "name": "mode",
+                "type": "COMBO",
+                "widget": {
+                  "name": "mode"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  10065
+                ]
+              }
+            ],
+            "title": "Trim Face Prompt",
+            "properties": {
+              "Node name for S&R": "StringTrim"
+            },
+            "widgets_values": [
+              "",
+              "Both"
+            ],
+            "widgets_values_named": {
+              "string": "",
+              "mode": "Both"
+            }
+          },
+          {
+            "id": 819,
+            "type": "RegexReplace",
+            "pos": [
+              960,
+              1490
+            ],
+            "size": [
+              300,
+              292
+            ],
+            "flags": {},
+            "order": 26,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "string",
+                "name": "string",
+                "type": "STRING",
+                "widget": {
+                  "name": "string"
+                },
+                "link": 10065
+              },
+              {
+                "localized_name": "regex_pattern",
+                "name": "regex_pattern",
+                "type": "STRING",
+                "widget": {
+                  "name": "regex_pattern"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "replace",
+                "name": "replace",
+                "type": "STRING",
+                "widget": {
+                  "name": "replace"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "case_insensitive",
+                "name": "case_insensitive",
+                "shape": 7,
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "case_insensitive"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "multiline",
+                "name": "multiline",
+                "shape": 7,
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "multiline"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "dotall",
+                "name": "dotall",
+                "shape": 7,
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "dotall"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "count",
+                "name": "count",
+                "shape": 7,
+                "type": "INT",
+                "widget": {
+                  "name": "count"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  10067
+                ]
+              }
+            ],
+            "title": "Face Quality Prompt",
+            "properties": {
+              "Node name for S&R": "RegexReplace"
+            },
+            "widgets_values": [
+              "",
+              "(?s)^(.+)$",
+              "natural skin texture, detailed irises, defined eyelashes, \\1",
+              false,
+              false,
+              false,
+              1
+            ],
+            "widgets_values_named": {
+              "string": "",
+              "regex_pattern": "(?s)^(.+)$",
+              "replace": "natural skin texture, detailed irises, defined eyelashes, \\1",
+              "case_insensitive": false,
+              "multiline": false,
+              "dotall": false,
+              "count": 1
+            }
+          },
+          {
+            "id": 820,
+            "type": "PrimitiveStringMultiline",
+            "pos": [
+              620,
+              1690
+            ],
+            "size": [
+              300,
+              150
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "value",
+                "name": "value",
+                "type": "STRING",
+                "widget": {
+                  "name": "value"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  10066
+                ]
+              }
+            ],
+            "title": "Use Main Prompt",
+            "properties": {
+              "Node name for S&R": "PrimitiveStringMultiline"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "value": ""
+            }
+          },
+          {
+            "id": 821,
+            "type": "ComfySwitchNode",
+            "pos": [
+              1300,
+              1490
+            ],
+            "size": [
+              300,
+              150
+            ],
+            "flags": {},
+            "order": 27,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "on_false",
+                "name": "on_false",
+                "shape": 7,
+                "type": "STRING",
+                "link": 10066
+              },
+              {
+                "localized_name": "on_true",
+                "name": "on_true",
+                "shape": 7,
+                "type": "STRING",
+                "link": 10067
+              },
+              {
+                "localized_name": "switch",
+                "name": "switch",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "switch"
+                },
+                "link": 10068
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "output",
+                "name": "output",
+                "type": "STRING",
+                "links": [
+                  10069
+                ]
+              }
+            ],
+            "title": "Select Face Prompt",
+            "properties": {
+              "Node name for S&R": "ComfySwitchNode"
+            },
+            "widgets_values": [
+              false
+            ],
+            "widgets_values_named": {
+              "switch": false
+            }
+          },
+          {
+            "id": 822,
+            "type": "CLIPTextEncode",
+            "pos": [
+              0,
+              -900
+            ],
+            "size": [
+              280,
+              130
+            ],
+            "flags": {},
+            "order": 28,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "clip",
+                "name": "clip",
+                "type": "CLIP",
+                "link": 10083
+              },
+              {
+                "localized_name": "text",
+                "name": "text",
+                "type": "STRING",
+                "widget": {
+                  "name": "text"
+                },
+                "link": 10073
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "CONDITIONING",
+                "name": "CONDITIONING",
+                "type": "CONDITIONING",
+                "links": [
+                  10085
+                ]
+              }
+            ],
+            "title": "Region Positive",
+            "properties": {
+              "Node name for S&R": "CLIPTextEncode"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "text": ""
+            }
+          },
+          {
+            "id": 823,
+            "type": "CLIPTextEncode",
+            "pos": [
+              0,
+              -710
+            ],
+            "size": [
+              280,
+              130
+            ],
+            "flags": {},
+            "order": 29,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "clip",
+                "name": "clip",
+                "type": "CLIP",
+                "link": 10084
+              },
+              {
+                "localized_name": "text",
+                "name": "text",
+                "type": "STRING",
+                "widget": {
+                  "name": "text"
+                },
+                "link": 10074
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "CONDITIONING",
+                "name": "CONDITIONING",
+                "type": "CONDITIONING",
+                "links": [
+                  10086
+                ]
+              }
+            ],
+            "title": "Region Negative",
+            "properties": {
+              "Node name for S&R": "CLIPTextEncode"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "text": ""
+            }
+          },
+          {
+            "id": 824,
+            "type": "ToBasicPipe",
+            "pos": [
+              330,
+              -900
+            ],
+            "size": [
+              235,
+              150
+            ],
+            "flags": {},
+            "order": 30,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "model",
+                "name": "model",
+                "type": "MODEL",
+                "link": 10080
+              },
+              {
+                "localized_name": "clip",
+                "name": "clip",
+                "type": "CLIP",
+                "link": 10081
+              },
+              {
+                "localized_name": "vae",
+                "name": "vae",
+                "type": "VAE",
+                "link": 10082
+              },
+              {
+                "localized_name": "positive",
+                "name": "positive",
+                "type": "CONDITIONING",
+                "link": 10085
+              },
+              {
+                "localized_name": "negative",
+                "name": "negative",
+                "type": "CONDITIONING",
+                "link": 10086
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "basic_pipe",
+                "name": "basic_pipe",
+                "type": "BASIC_PIPE",
+                "links": [
+                  10087
+                ]
+              }
+            ],
+            "title": "Region Conditioning",
+            "properties": {
+              "Node name for S&R": "ToBasicPipe"
+            }
+          },
+          {
+            "id": 825,
+            "type": "MaskDetailerPipe",
+            "pos": [
+              620,
+              -1200
+            ],
+            "size": [
+              330,
+              850
+            ],
+            "flags": {},
+            "order": 31,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "image",
+                "name": "image",
+                "type": "IMAGE",
+                "link": 10071
+              },
+              {
+                "localized_name": "mask",
+                "name": "mask",
+                "type": "MASK",
+                "link": 10072
+              },
+              {
+                "localized_name": "basic_pipe",
+                "name": "basic_pipe",
+                "type": "BASIC_PIPE",
+                "link": 10087
+              },
+              {
+                "localized_name": "refiner_basic_pipe_opt",
+                "name": "refiner_basic_pipe_opt",
+                "shape": 7,
+                "type": "BASIC_PIPE",
+                "link": null
+              },
+              {
+                "localized_name": "detailer_hook",
+                "name": "detailer_hook",
+                "shape": 7,
+                "type": "DETAILER_HOOK",
+                "link": null
+              },
+              {
+                "localized_name": "scheduler_func_opt",
+                "name": "scheduler_func_opt",
+                "shape": 7,
+                "type": "SCHEDULER_FUNC",
+                "link": null
+              },
+              {
+                "localized_name": "guide_size",
+                "name": "guide_size",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "guide_size"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "guide_size_for",
+                "name": "guide_size_for",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "guide_size_for"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "max_size",
+                "name": "max_size",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "max_size"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "mask_mode",
+                "name": "mask_mode",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "mask_mode"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "seed",
+                "name": "seed",
+                "type": "INT",
+                "widget": {
+                  "name": "seed"
+                },
+                "link": 10088
+              },
+              {
+                "localized_name": "steps",
+                "name": "steps",
+                "type": "INT",
+                "widget": {
+                  "name": "steps"
+                },
+                "link": 10089
+              },
+              {
+                "localized_name": "cfg",
+                "name": "cfg",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "cfg"
+                },
+                "link": 10090
+              },
+              {
+                "localized_name": "sampler_name",
+                "name": "sampler_name",
+                "type": "COMBO",
+                "widget": {
+                  "name": "sampler_name"
+                },
+                "link": 10119
+              },
+              {
+                "localized_name": "scheduler",
+                "name": "scheduler",
+                "type": "COMBO",
+                "widget": {
+                  "name": "scheduler"
+                },
+                "link": 10118
+              },
+              {
+                "localized_name": "denoise",
+                "name": "denoise",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "denoise"
+                },
+                "link": 10075
+              },
+              {
+                "localized_name": "feather",
+                "name": "feather",
+                "type": "INT",
+                "widget": {
+                  "name": "feather"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "crop_factor",
+                "name": "crop_factor",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "crop_factor"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "drop_size",
+                "name": "drop_size",
+                "type": "INT",
+                "widget": {
+                  "name": "drop_size"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "refiner_ratio",
+                "name": "refiner_ratio",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "refiner_ratio"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "batch_size",
+                "name": "batch_size",
+                "type": "INT",
+                "widget": {
+                  "name": "batch_size"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "cycle",
+                "name": "cycle",
+                "type": "INT",
+                "widget": {
+                  "name": "cycle"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "inpaint_model",
+                "name": "inpaint_model",
+                "shape": 7,
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "inpaint_model"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "noise_mask_feather",
+                "name": "noise_mask_feather",
+                "shape": 7,
+                "type": "INT",
+                "widget": {
+                  "name": "noise_mask_feather"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "bbox_fill",
+                "name": "bbox_fill",
+                "shape": 7,
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "bbox_fill"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "contour_fill",
+                "name": "contour_fill",
+                "shape": 7,
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "contour_fill"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "image",
+                "name": "image",
+                "type": "IMAGE",
+                "links": [
+                  10096
+                ]
+              },
+              {
+                "localized_name": "cropped_refined",
+                "name": "cropped_refined",
+                "shape": 6,
+                "type": "IMAGE",
+                "links": []
+              },
+              {
+                "localized_name": "cropped_enhanced_alpha",
+                "name": "cropped_enhanced_alpha",
+                "shape": 6,
+                "type": "IMAGE",
+                "links": []
+              },
+              {
+                "localized_name": "basic_pipe",
+                "name": "basic_pipe",
+                "type": "BASIC_PIPE",
+                "links": []
+              },
+              {
+                "localized_name": "refiner_basic_pipe_opt",
+                "name": "refiner_basic_pipe_opt",
+                "type": "BASIC_PIPE",
+                "links": []
+              }
+            ],
+            "title": "Masked Region Inpaint",
+            "properties": {
+              "Node name for S&R": "MaskDetailerPipe"
+            },
+            "widgets_values": [
+              768,
+              true,
+              1024,
+              true,
+              0,
+              "fixed",
+              24,
+              7,
+              "euler_ancestral",
+              "karras",
+              0.3,
+              12,
+              2,
+              1,
+              0.2,
+              1,
+              1,
+              false,
+              8,
+              false,
+              false
+            ],
+            "widgets_values_named": {
+              "guide_size": 768,
+              "guide_size_for": true,
+              "max_size": 1024,
+              "mask_mode": true,
+              "seed": 0,
+              "control_after_generate": "fixed",
+              "steps": 24,
+              "cfg": 7,
+              "sampler_name": "euler_ancestral",
+              "scheduler": "karras",
+              "denoise": 0.3,
+              "feather": 12,
+              "crop_factor": 2,
+              "drop_size": 1,
+              "refiner_ratio": 0.2,
+              "batch_size": 1,
+              "cycle": 1,
+              "inpaint_model": false,
+              "noise_mask_feather": 8,
+              "bbox_fill": false,
+              "contour_fill": false
+            }
+          },
+          {
+            "id": 826,
+            "type": "ComfySwitchNode",
+            "pos": [
+              1720,
+              -1190
+            ],
+            "size": [
+              270,
+              78
+            ],
+            "flags": {},
+            "order": 32,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "on_false",
+                "name": "on_false",
+                "shape": 7,
+                "type": "IMAGE",
+                "link": 8300
+              },
+              {
+                "localized_name": "on_true",
+                "name": "on_true",
+                "shape": 7,
+                "type": "IMAGE",
+                "link": 10093
+              },
+              {
+                "localized_name": "switch",
+                "name": "switch",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "switch"
+                },
+                "link": 10094
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "output",
+                "name": "output",
+                "type": "IMAGE",
+                "links": [
+                  10095
+                ]
+              }
+            ],
+            "title": "Output · 1st Pass",
+            "properties": {
+              "Node name for S&R": "ComfySwitchNode"
+            },
+            "widgets_values": [
+              false
+            ],
+            "widgets_values_named": {
+              "switch": false
+            }
+          },
+          {
+            "id": 827,
+            "type": "ComfySwitchNode",
+            "pos": [
+              1720,
+              -1075
+            ],
+            "size": [
+              270,
+              78
+            ],
+            "flags": {},
+            "order": 33,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "on_false",
+                "name": "on_false",
+                "shape": 7,
+                "type": "IMAGE",
+                "link": 10047
+              },
+              {
+                "localized_name": "on_true",
+                "name": "on_true",
+                "shape": 7,
+                "type": "IMAGE",
+                "link": 10096
+              },
+              {
+                "localized_name": "switch",
+                "name": "switch",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "switch"
+                },
+                "link": 10097
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "output",
+                "name": "output",
+                "type": "IMAGE",
+                "links": [
+                  10043,
+                  10044,
+                  10098
+                ]
+              }
+            ],
+            "title": "Output · 2nd Pass",
+            "properties": {
+              "Node name for S&R": "ComfySwitchNode"
+            },
+            "widgets_values": [
+              false
+            ],
+            "widgets_values_named": {
+              "switch": false
+            }
+          },
+          {
+            "id": 829,
+            "type": "ComfySwitchNode",
+            "pos": [
+              1720,
+              -845
+            ],
+            "size": [
+              270,
+              78
+            ],
+            "flags": {},
+            "order": 34,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "on_false",
+                "name": "on_false",
+                "shape": 7,
+                "type": "IMAGE",
+                "link": 8303
+              },
+              {
+                "localized_name": "on_true",
+                "name": "on_true",
+                "shape": 7,
+                "type": "IMAGE",
+                "link": 10102
+              },
+              {
+                "localized_name": "switch",
+                "name": "switch",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "switch"
+                },
+                "link": 10103
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "output",
+                "name": "output",
+                "type": "IMAGE",
+                "links": [
+                  10104
+                ]
+              }
+            ],
+            "title": "Output · Final",
+            "properties": {
+              "Node name for S&R": "ComfySwitchNode"
+            },
+            "widgets_values": [
+              false
+            ],
+            "widgets_values_named": {
+              "switch": false
+            }
+          },
+          {
+            "id": 831,
+            "type": "PonyStudioMode",
+            "pos": [
+              1110,
+              -1190
+            ],
+            "size": [
+              270,
+              90
+            ],
+            "flags": {},
+            "order": 35,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "mode",
+                "name": "mode",
+                "type": "COMBO",
+                "widget": {
+                  "name": "mode"
+                },
+                "link": 10106
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "OpenPose",
+                "name": "OpenPose",
+                "type": "BOOLEAN",
+                "links": [
+                  10109,
+                  10112,
+                  10115
+                ]
+              },
+              {
+                "localized_name": "Mask Inpaint",
+                "name": "Mask Inpaint",
+                "type": "BOOLEAN",
+                "links": [
+                  10094,
+                  10097,
+                  10103
+                ]
+              }
+            ],
+            "title": "Generation Mode",
+            "properties": {
+              "Node name for S&R": "PonyStudioMode"
+            },
+            "widgets_values": [
+              "Text to Image"
+            ],
+            "widgets_values_named": {
+              "mode": "Text to Image"
+            }
+          },
+          {
+            "id": 832,
+            "type": "ComfySwitchNode",
+            "pos": [
+              330,
+              -285
+            ],
+            "size": [
+              270,
+              90
+            ],
+            "flags": {},
+            "order": 36,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "on_false",
+                "name": "on_false",
+                "shape": 7,
+                "type": "CONDITIONING",
+                "link": 10107
+              },
+              {
+                "localized_name": "on_true",
+                "name": "on_true",
+                "shape": 7,
+                "type": "CONDITIONING",
+                "link": 10108
+              },
+              {
+                "localized_name": "switch",
+                "name": "switch",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "switch"
+                },
+                "link": 10109
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "output",
+                "name": "output",
+                "type": "CONDITIONING",
+                "links": [
+                  3008,
+                  10051
+                ]
+              }
+            ],
+            "title": "Use OpenPose · positive",
+            "properties": {
+              "Node name for S&R": "ComfySwitchNode"
+            },
+            "widgets_values": [
+              false
+            ],
+            "widgets_values_named": {
+              "switch": false
+            }
+          },
+          {
+            "id": 833,
+            "type": "ComfySwitchNode",
+            "pos": [
+              330,
+              -170
+            ],
+            "size": [
+              270,
+              90
+            ],
+            "flags": {},
+            "order": 37,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "on_false",
+                "name": "on_false",
+                "shape": 7,
+                "type": "CONDITIONING",
+                "link": 10110
+              },
+              {
+                "localized_name": "on_true",
+                "name": "on_true",
+                "shape": 7,
+                "type": "CONDITIONING",
+                "link": 10111
+              },
+              {
+                "localized_name": "switch",
+                "name": "switch",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "switch"
+                },
+                "link": 10112
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "output",
+                "name": "output",
+                "type": "CONDITIONING",
+                "links": [
+                  3011,
+                  10052
+                ]
+              }
+            ],
+            "title": "Use OpenPose · negative",
+            "properties": {
+              "Node name for S&R": "ComfySwitchNode"
+            },
+            "widgets_values": [
+              false
+            ],
+            "widgets_values_named": {
+              "switch": false
+            }
+          },
+          {
+            "id": 834,
+            "type": "ComfySwitchNode",
+            "pos": [
+              -1010,
+              -70
+            ],
+            "size": [
+              270,
+              90
+            ],
+            "flags": {},
+            "order": 38,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "on_false",
+                "name": "on_false",
+                "shape": 7,
+                "type": "IMAGE",
+                "link": 10113
+              },
+              {
+                "localized_name": "on_true",
+                "name": "on_true",
+                "shape": 7,
+                "type": "IMAGE",
+                "link": 10114
+              },
+              {
+                "localized_name": "switch",
+                "name": "switch",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "switch"
+                },
+                "link": 10115
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "output",
+                "name": "output",
+                "type": "IMAGE",
+                "links": [
+                  10116
+                ]
+              }
+            ],
+            "title": "OpenPose Preview Source",
+            "properties": {
+              "Node name for S&R": "ComfySwitchNode"
+            },
+            "widgets_values": [
+              false
+            ],
+            "widgets_values_named": {
+              "switch": false
+            }
+          }
+        ],
+        "groups": [
+          {
+            "id": 6,
+            "title": "Sampling Settings",
+            "bounding": [
+              -635,
+              22,
+              405,
+              1205
+            ],
+            "color": "#516b74",
+            "flags": {}
+          },
+          {
+            "id": 7,
+            "title": "1 · Base Image",
+            "bounding": [
+              -155,
+              22,
+              330,
+              815
+            ],
+            "color": "#526951",
+            "flags": {}
+          },
+          {
+            "id": 8,
+            "title": "2 · HiRes",
+            "bounding": [
+              215,
+              22,
+              330,
+              940
+            ],
+            "color": "#64587a",
+            "flags": {}
+          },
+          {
+            "id": 9,
+            "title": "3 · FaceDetailer",
+            "bounding": [
+              580,
+              22,
+              790,
+              1270
+            ],
+            "color": "#785c59",
+            "flags": {}
+          },
+          {
+            "id": 10,
+            "title": "4 · Model Upscale",
+            "bounding": [
+              1415,
+              22,
+              335,
+              455
+            ],
+            "color": "#735a4c",
+            "flags": {}
+          },
+          {
+            "id": 11,
+            "title": "OpenPose · Base Conditioning",
+            "bounding": [
+              -1025,
+              -420,
+              1475,
+              330
+            ],
+            "color": "#516b74",
+            "flags": {}
+          },
+          {
+            "id": 12,
+            "title": "Optional Comparisons",
+            "bounding": [
+              -155,
+              1930,
+              1390,
+              450
+            ],
+            "color": "#555c67",
+            "flags": {}
+          },
+          {
+            "id": 13,
+            "title": "Optional Face Prompt",
+            "bounding": [
+              595,
+              1430,
+              1030,
+              480
+            ],
+            "color": "#64587a",
+            "flags": {}
+          },
+          {
+            "id": 14,
+            "title": "Mask Inpaint",
+            "bounding": [
+              -25,
+              -1260,
+              2050,
+              815
+            ],
+            "color": "#64587a",
+            "flags": {}
+          }
+        ],
+        "links": [
+          {
+            "id": 3000,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 84,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 3001,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 92,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 3002,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 111,
+            "target_slot": 1,
+            "type": "MODEL"
+          },
+          {
+            "id": 3003,
+            "origin_id": -10,
+            "origin_slot": 1,
+            "target_id": 111,
+            "target_slot": 2,
+            "type": "CLIP"
+          },
+          {
+            "id": 3004,
+            "origin_id": -10,
+            "origin_slot": 2,
+            "target_id": 89,
+            "target_slot": 1,
+            "type": "VAE"
+          },
+          {
+            "id": 3005,
+            "origin_id": -10,
+            "origin_slot": 2,
+            "target_id": 93,
+            "target_slot": 1,
+            "type": "VAE"
+          },
+          {
+            "id": 3006,
+            "origin_id": -10,
+            "origin_slot": 2,
+            "target_id": 111,
+            "target_slot": 3,
+            "type": "VAE"
+          },
+          {
+            "id": 3008,
+            "origin_id": 832,
+            "origin_slot": 0,
+            "target_id": 92,
+            "target_slot": 1,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 3009,
+            "origin_id": -10,
+            "origin_slot": 3,
+            "target_id": 111,
+            "target_slot": 4,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 3011,
+            "origin_id": 833,
+            "origin_slot": 0,
+            "target_id": 92,
+            "target_slot": 2,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 3012,
+            "origin_id": -10,
+            "origin_slot": 4,
+            "target_id": 111,
+            "target_slot": 5,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 3013,
+            "origin_id": -10,
+            "origin_slot": 5,
+            "target_id": 84,
+            "target_slot": 4,
+            "type": "INT"
+          },
+          {
+            "id": 3014,
+            "origin_id": -10,
+            "origin_slot": 5,
+            "target_id": 92,
+            "target_slot": 4,
+            "type": "INT"
+          },
+          {
+            "id": 3015,
+            "origin_id": -10,
+            "origin_slot": 5,
+            "target_id": 111,
+            "target_slot": 14,
+            "type": "INT"
+          },
+          {
+            "id": 3027,
+            "origin_id": 88,
+            "origin_slot": 0,
+            "target_id": 84,
+            "target_slot": 3,
+            "type": "LATENT"
+          },
+          {
+            "id": 3028,
+            "origin_id": 84,
+            "origin_slot": 0,
+            "target_id": 89,
+            "target_slot": 0,
+            "type": "LATENT"
+          },
+          {
+            "id": 3033,
+            "origin_id": 92,
+            "origin_slot": 0,
+            "target_id": 93,
+            "target_slot": 0,
+            "type": "LATENT"
+          },
+          {
+            "id": 3035,
+            "origin_id": 111,
+            "origin_slot": 0,
+            "target_id": 168,
+            "target_slot": 1,
+            "type": "IMAGE"
+          },
+          {
+            "id": 3037,
+            "origin_id": 120,
+            "origin_slot": 0,
+            "target_id": 111,
+            "target_slot": 7,
+            "type": "SAM_MODEL"
+          },
+          {
+            "id": 3038,
+            "origin_id": 122,
+            "origin_slot": 0,
+            "target_id": 111,
+            "target_slot": 6,
+            "type": "BBOX_DETECTOR"
+          },
+          {
+            "id": 3039,
+            "origin_id": 168,
+            "origin_slot": 0,
+            "target_id": 169,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 3041,
+            "origin_id": 168,
+            "origin_slot": 0,
+            "target_id": 165,
+            "target_slot": 1,
+            "type": "IMAGE"
+          },
+          {
+            "id": 3043,
+            "origin_id": 84,
+            "origin_slot": 0,
+            "target_id": 91,
+            "target_slot": 0,
+            "type": "LATENT"
+          },
+          {
+            "id": 3044,
+            "origin_id": 89,
+            "origin_slot": 0,
+            "target_id": 95,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 3047,
+            "origin_id": 168,
+            "origin_slot": 0,
+            "target_id": 141,
+            "target_slot": 1,
+            "type": "IMAGE"
+          },
+          {
+            "id": 8100,
+            "origin_id": 159,
+            "origin_slot": 0,
+            "target_id": 84,
+            "target_slot": 5,
+            "type": "INT"
+          },
+          {
+            "id": 8101,
+            "origin_id": 159,
+            "origin_slot": 2,
+            "target_id": 84,
+            "target_slot": 6,
+            "type": "FLOAT"
+          },
+          {
+            "id": 8102,
+            "origin_id": 159,
+            "origin_slot": 3,
+            "target_id": 84,
+            "target_slot": 7,
+            "type": "COMBO"
+          },
+          {
+            "id": 8103,
+            "origin_id": 159,
+            "origin_slot": 4,
+            "target_id": 84,
+            "target_slot": 8,
+            "type": "COMBO"
+          },
+          {
+            "id": 8104,
+            "origin_id": 807,
+            "origin_slot": 0,
+            "target_id": 88,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 8105,
+            "origin_id": 807,
+            "origin_slot": 1,
+            "target_id": 88,
+            "target_slot": 1,
+            "type": "INT"
+          },
+          {
+            "id": 8107,
+            "origin_id": 161,
+            "origin_slot": 0,
+            "target_id": 168,
+            "target_slot": 2,
+            "type": "BOOLEAN"
+          },
+          {
+            "id": 8108,
+            "origin_id": 162,
+            "origin_slot": 0,
+            "target_id": 169,
+            "target_slot": 2,
+            "type": "BOOLEAN"
+          },
+          {
+            "id": 8109,
+            "origin_id": 163,
+            "origin_slot": 0,
+            "target_id": 165,
+            "target_slot": 0,
+            "type": "UPSCALE_MODEL"
+          },
+          {
+            "id": 8200,
+            "origin_id": -10,
+            "origin_slot": 7,
+            "target_id": 159,
+            "target_slot": 4,
+            "type": "COMBO"
+          },
+          {
+            "id": 8201,
+            "origin_id": -10,
+            "origin_slot": 8,
+            "target_id": 159,
+            "target_slot": 3,
+            "type": "COMBO"
+          },
+          {
+            "id": 8202,
+            "origin_id": -10,
+            "origin_slot": 11,
+            "target_id": 159,
+            "target_slot": 2,
+            "type": "FLOAT"
+          },
+          {
+            "id": 8203,
+            "origin_id": -10,
+            "origin_slot": 12,
+            "target_id": 159,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 8204,
+            "origin_id": -10,
+            "origin_slot": 13,
+            "target_id": 807,
+            "target_slot": 1,
+            "type": "COMBO"
+          },
+          {
+            "id": 8205,
+            "origin_id": -10,
+            "origin_slot": 14,
+            "target_id": 807,
+            "target_slot": 4,
+            "type": "COMBO"
+          },
+          {
+            "id": 8206,
+            "origin_id": -10,
+            "origin_slot": 15,
+            "target_id": 807,
+            "target_slot": 5,
+            "type": "BOOLEAN"
+          },
+          {
+            "id": 8207,
+            "origin_id": -10,
+            "origin_slot": 16,
+            "target_id": 160,
+            "target_slot": 0,
+            "type": "BOOLEAN"
+          },
+          {
+            "id": 8208,
+            "origin_id": -10,
+            "origin_slot": 18,
+            "target_id": 161,
+            "target_slot": 0,
+            "type": "BOOLEAN"
+          },
+          {
+            "id": 8209,
+            "origin_id": -10,
+            "origin_slot": 22,
+            "target_id": 162,
+            "target_slot": 0,
+            "type": "BOOLEAN"
+          },
+          {
+            "id": 8210,
+            "origin_id": -10,
+            "origin_slot": 23,
+            "target_id": 163,
+            "target_slot": 0,
+            "type": "COMBO"
+          },
+          {
+            "id": 8300,
+            "origin_id": 89,
+            "origin_slot": 0,
+            "target_id": 826,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 8303,
+            "origin_id": 169,
+            "origin_slot": 0,
+            "target_id": 829,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 8212,
+            "origin_id": -10,
+            "origin_slot": 17,
+            "target_id": 92,
+            "target_slot": 9,
+            "type": "FLOAT"
+          },
+          {
+            "id": 8213,
+            "origin_id": -10,
+            "origin_slot": 19,
+            "target_id": 111,
+            "target_slot": 19,
+            "type": "FLOAT"
+          },
+          {
+            "id": 3040,
+            "origin_id": 165,
+            "origin_slot": 0,
+            "target_id": 169,
+            "target_slot": 1,
+            "type": "IMAGE"
+          },
+          {
+            "id": 10039,
+            "origin_id": 91,
+            "origin_slot": 0,
+            "target_id": 92,
+            "target_slot": 3,
+            "type": "LATENT"
+          },
+          {
+            "id": 10040,
+            "origin_id": 89,
+            "origin_slot": 0,
+            "target_id": 167,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 10041,
+            "origin_id": 93,
+            "origin_slot": 0,
+            "target_id": 167,
+            "target_slot": 1,
+            "type": "IMAGE"
+          },
+          {
+            "id": 10042,
+            "origin_id": 160,
+            "origin_slot": 0,
+            "target_id": 167,
+            "target_slot": 2,
+            "type": "BOOLEAN"
+          },
+          {
+            "id": 10043,
+            "origin_id": 827,
+            "origin_slot": 0,
+            "target_id": 168,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 10044,
+            "origin_id": 827,
+            "origin_slot": 0,
+            "target_id": 111,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 10045,
+            "origin_id": 167,
+            "origin_slot": 0,
+            "target_id": 95,
+            "target_slot": 1,
+            "type": "IMAGE"
+          },
+          {
+            "id": 10046,
+            "origin_id": 167,
+            "origin_slot": 0,
+            "target_id": 141,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 10047,
+            "origin_id": 167,
+            "origin_slot": 0,
+            "target_id": 827,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 10048,
+            "origin_id": -10,
+            "origin_slot": 3,
+            "target_id": 815,
+            "target_slot": 0,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 10049,
+            "origin_id": -10,
+            "origin_slot": 4,
+            "target_id": 815,
+            "target_slot": 1,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 10050,
+            "origin_id": 814,
+            "origin_slot": 0,
+            "target_id": 815,
+            "target_slot": 2,
+            "type": "CONTROL_NET"
+          },
+          {
+            "id": 10051,
+            "origin_id": 832,
+            "origin_slot": 0,
+            "target_id": 84,
+            "target_slot": 1,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 10052,
+            "origin_id": 833,
+            "origin_slot": 0,
+            "target_id": 84,
+            "target_slot": 2,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 10056,
+            "origin_id": -10,
+            "origin_slot": 25,
+            "target_id": 815,
+            "target_slot": 5,
+            "type": "FLOAT"
+          },
+          {
+            "id": 10057,
+            "origin_id": -10,
+            "origin_slot": 24,
+            "target_id": 814,
+            "target_slot": 0,
+            "type": "COMBO"
+          },
+          {
+            "id": 10058,
+            "origin_id": -10,
+            "origin_slot": 26,
+            "target_id": 817,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 10063,
+            "origin_id": 817,
+            "origin_slot": 0,
+            "target_id": 815,
+            "target_slot": 3,
+            "type": "IMAGE"
+          },
+          {
+            "id": 10064,
+            "origin_id": -10,
+            "origin_slot": 27,
+            "target_id": 818,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 10065,
+            "origin_id": 818,
+            "origin_slot": 0,
+            "target_id": 819,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 10066,
+            "origin_id": 820,
+            "origin_slot": 0,
+            "target_id": 821,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 10067,
+            "origin_id": 819,
+            "origin_slot": 0,
+            "target_id": 821,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 10068,
+            "origin_id": -10,
+            "origin_slot": 20,
+            "target_id": 821,
+            "target_slot": 2,
+            "type": "BOOLEAN"
+          },
+          {
+            "id": 10069,
+            "origin_id": 821,
+            "origin_slot": 0,
+            "target_id": 111,
+            "target_slot": 33,
+            "type": "STRING"
+          },
+          {
+            "id": 10071,
+            "origin_id": -10,
+            "origin_slot": 28,
+            "target_id": 825,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 10072,
+            "origin_id": -10,
+            "origin_slot": 29,
+            "target_id": 825,
+            "target_slot": 1,
+            "type": "MASK"
+          },
+          {
+            "id": 10073,
+            "origin_id": -10,
+            "origin_slot": 30,
+            "target_id": 822,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 10074,
+            "origin_id": -10,
+            "origin_slot": 31,
+            "target_id": 823,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 10080,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 824,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 10081,
+            "origin_id": -10,
+            "origin_slot": 1,
+            "target_id": 824,
+            "target_slot": 1,
+            "type": "CLIP"
+          },
+          {
+            "id": 10082,
+            "origin_id": -10,
+            "origin_slot": 2,
+            "target_id": 824,
+            "target_slot": 2,
+            "type": "VAE"
+          },
+          {
+            "id": 10083,
+            "origin_id": -10,
+            "origin_slot": 1,
+            "target_id": 822,
+            "target_slot": 0,
+            "type": "CLIP"
+          },
+          {
+            "id": 10084,
+            "origin_id": -10,
+            "origin_slot": 1,
+            "target_id": 823,
+            "target_slot": 0,
+            "type": "CLIP"
+          },
+          {
+            "id": 10085,
+            "origin_id": 822,
+            "origin_slot": 0,
+            "target_id": 824,
+            "target_slot": 3,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 10086,
+            "origin_id": 823,
+            "origin_slot": 0,
+            "target_id": 824,
+            "target_slot": 4,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 10087,
+            "origin_id": 824,
+            "origin_slot": 0,
+            "target_id": 825,
+            "target_slot": 2,
+            "type": "BASIC_PIPE"
+          },
+          {
+            "id": 10093,
+            "origin_id": -10,
+            "origin_slot": 28,
+            "target_id": 826,
+            "target_slot": 1,
+            "type": "IMAGE"
+          },
+          {
+            "id": 10094,
+            "origin_id": 831,
+            "origin_slot": 1,
+            "target_id": 826,
+            "target_slot": 2,
+            "type": "BOOLEAN"
+          },
+          {
+            "id": 10095,
+            "origin_id": 826,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 10096,
+            "origin_id": 825,
+            "origin_slot": 0,
+            "target_id": 827,
+            "target_slot": 1,
+            "type": "IMAGE"
+          },
+          {
+            "id": 10097,
+            "origin_id": 831,
+            "origin_slot": 1,
+            "target_id": 827,
+            "target_slot": 2,
+            "type": "BOOLEAN"
+          },
+          {
+            "id": 10098,
+            "origin_id": 827,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 1,
+            "type": "IMAGE"
+          },
+          {
+            "id": 10101,
+            "origin_id": 168,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 2,
+            "type": "IMAGE"
+          },
+          {
+            "id": 10102,
+            "origin_id": 168,
+            "origin_slot": 0,
+            "target_id": 829,
+            "target_slot": 1,
+            "type": "IMAGE"
+          },
+          {
+            "id": 10103,
+            "origin_id": 831,
+            "origin_slot": 1,
+            "target_id": 829,
+            "target_slot": 2,
+            "type": "BOOLEAN"
+          },
+          {
+            "id": 10104,
+            "origin_id": 829,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 3,
+            "type": "IMAGE"
+          },
+          {
+            "id": 10106,
+            "origin_id": -10,
+            "origin_slot": 6,
+            "target_id": 831,
+            "target_slot": 0,
+            "type": "COMBO"
+          },
+          {
+            "id": 10107,
+            "origin_id": -10,
+            "origin_slot": 3,
+            "target_id": 832,
+            "target_slot": 0,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 10108,
+            "origin_id": 815,
+            "origin_slot": 0,
+            "target_id": 832,
+            "target_slot": 1,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 10109,
+            "origin_id": 831,
+            "origin_slot": 0,
+            "target_id": 832,
+            "target_slot": 2,
+            "type": "BOOLEAN"
+          },
+          {
+            "id": 10110,
+            "origin_id": -10,
+            "origin_slot": 4,
+            "target_id": 833,
+            "target_slot": 0,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 10111,
+            "origin_id": 815,
+            "origin_slot": 1,
+            "target_id": 833,
+            "target_slot": 1,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 10112,
+            "origin_id": 831,
+            "origin_slot": 0,
+            "target_id": 833,
+            "target_slot": 2,
+            "type": "BOOLEAN"
+          },
+          {
+            "id": 10113,
+            "origin_id": -10,
+            "origin_slot": 26,
+            "target_id": 834,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 10114,
+            "origin_id": 817,
+            "origin_slot": 0,
+            "target_id": 834,
+            "target_slot": 1,
+            "type": "IMAGE"
+          },
+          {
+            "id": 10115,
+            "origin_id": 831,
+            "origin_slot": 0,
+            "target_id": 834,
+            "target_slot": 2,
+            "type": "BOOLEAN"
+          },
+          {
+            "id": 10116,
+            "origin_id": 834,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 4,
+            "type": "IMAGE"
+          },
+          {
+            "id": 10088,
+            "origin_id": -10,
+            "origin_slot": 5,
+            "target_id": 825,
+            "target_slot": 10,
+            "type": "INT"
+          },
+          {
+            "id": 10089,
+            "origin_id": 159,
+            "origin_slot": 0,
+            "target_id": 825,
+            "target_slot": 11,
+            "type": "INT"
+          },
+          {
+            "id": 10090,
+            "origin_id": 159,
+            "origin_slot": 2,
+            "target_id": 825,
+            "target_slot": 12,
+            "type": "FLOAT"
+          },
+          {
+            "id": 10119,
+            "origin_id": -10,
+            "origin_slot": 10,
+            "target_id": 825,
+            "target_slot": 13,
+            "type": "COMBO"
+          },
+          {
+            "id": 10118,
+            "origin_id": -10,
+            "origin_slot": 9,
+            "target_id": 825,
+            "target_slot": 14,
+            "type": "COMBO"
+          },
+          {
+            "id": 10075,
+            "origin_id": -10,
+            "origin_slot": 21,
+            "target_id": 825,
+            "target_slot": 15,
+            "type": "FLOAT"
+          }
+        ],
+        "extra": {
+          "frontendVersion": "1.48.7"
+        }
+      }
+    ]
+  },
+  "config": {},
+  "extra": {
+    "frontendVersion": "1.48.7",
+    "ds": {
+      "scale": 1.2400927000000064,
+      "offset": [
+        315.6809813546912,
+        -54.96752378109869
+      ]
+    }
+  },
+  "version": 0.4
+}
