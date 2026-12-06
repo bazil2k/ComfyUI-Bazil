@@ -69,9 +69,9 @@ For OpenPose, DWPose also requires its detection and pose-estimation weights. In
 
 The published workflow has empty user prompts, unselected LoRAs, reset seed history, and cleared temporary preview references. Model filenames are retained as configuration examples.
 
-### Interface status
+### Workflow interface
 
-This release restores the Python mode selector and provides the workflow graph. The earlier local JavaScript interface enhancements—three mode buttons, reactive colors and conditional Settings rows—have not yet been restored in this repository. The mode selector uses ComfyUI's standard controls.
+The package includes three mode buttons with an active-state highlight, reactive prompt and image-loader colors, grouped settings, mode-dependent fields and preview titles. These enhancements target the supplied Bazil EasyUse workflow and its standard canvas interface. Restart ComfyUI after installation and hard-refresh the browser with Ctrl+F5.
 
 ## Credits
 
