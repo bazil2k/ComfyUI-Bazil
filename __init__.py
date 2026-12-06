@@ -1,5 +1,7 @@
 from comfy_api.latest import ComfyExtension, io
 
+WEB_DIRECTORY = "./web"
+
 
 class PonyStudioMode(io.ComfyNode):
     @classmethod
