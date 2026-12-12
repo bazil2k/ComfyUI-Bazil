@@ -1,0 +1,14 @@
+[project]
+name = "bazil"
+version = "1.0.0"
+description = "Pony Studio mode controls and workflow interface for ComfyUI."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/bazil2k/ComfyUI-Bazil"
+
+[tool.comfy]
+PublisherId = "bazil2k"
+DisplayName = "ComfyUI-Bazil"
