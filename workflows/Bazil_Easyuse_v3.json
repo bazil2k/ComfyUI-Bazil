@@ -5131,7 +5131,9 @@
             ],
             "title": "Generation Mode",
             "properties": {
-              "Node name for S&R": "PonyStudioMode"
+              "Node name for S&R": "PonyStudioMode",
+              "cnr_id": "bazil",
+              "ver": "1.0.0"
             },
             "widgets_values": [
               "Text to Image"
