@@ -4,7 +4,7 @@ const modes = ["Text to Image", "OpenPose", "Mask Inpaint"];
 const installed = new WeakSet();
 const rows = new WeakMap();
 const hidden = new WeakMap();
-const sections = ["resolution_preset", "value", "value_1", "region_denoise", "value_2", "control_net_name"];
+const sections = ["resolution_preset", "value", "value_1", "hands_enabled", "region_denoise", "value_2", "rtx_enabled", "control_net_name"];
 
 function widget(node, name) {
     const slot = node.inputs?.find(input => input.name === name);
@@ -111,6 +111,16 @@ function update() {
                 fields.push(...(inpaint ? ["scheduler", "sampler_name"] : ["inpaint_scheduler", "inpaint_sampler"]));
             }
         }
+        if (node.properties?.bazilSeparateInpaintSampling) {
+            fields.push(...(inpaint ? ["cfg", "steps_total"] : ["inpaint_cfg", "inpaint_steps"]));
+        }
+        if (node.inputs.some(input => input.name === "hands_enabled")) {
+            if (inpaint || widget(node, "value")?.value !== true) fields.push("hires_scale", "hires_denoise", "hires_steps", "hires_cfg");
+            if (widget(node, "value_1")?.value !== true) fields.push("face_denoise", "face_steps", "face_cfg", "use_face_prompt");
+            if (widget(node, "hands_enabled")?.value !== true) fields.push("hands_denoise", "hands_steps", "hands_cfg");
+        }
+        if (widget(node, "value_2")?.value !== true) fields.push("model_name");
+        if (widget(node, "rtx_enabled")?.value !== true) fields.push("rtx_scale", "rtx_denoise", "rtx_deblur");
         const labels = new Set(node.inputs.filter(input => fields.includes(input.name)).map(input => input.label));
         const previous = hidden.get(node);
         if (!previous || labels.size !== previous.size || [...labels].some(label => !previous.has(label))) {
